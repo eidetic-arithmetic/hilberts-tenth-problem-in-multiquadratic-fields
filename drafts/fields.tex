@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\kt}{\kappa}
+\newcommand{\WT}{\mathcal W}
+\newcommand{\quo}{\mathrm{fin}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\title{One Diophantine definition over infinite fields\\
+\large All subrings of multiquadratic extensions with unbounded degree}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct infinite multiquadratic extensions of
+the rationals, both totally real and totally imaginary,
+such that one integer polynomial defines the rational
+integers over every unital subring, including the
+fields themselves. The witnesses for integers can
+always be taken in the integers. The fields can have
+effective Northcott finiteness and extremely sparse
+ramification. We combine a polynomial saving in the
+logarithm in a twist theorem with a choice of
+cyclotomic contact divisor. No ramified prime of
+the whole tower can meet this divisor. The most recent
+ramification simultaneously bounds the discriminant
+cost and forces a height large enough for effective
+bounded-degree Vojta at that level.
+\end{abstract}
+
+\section{Statement and method}
+
+\begin{theorem}\label{main}
+There exist infinite multiquadratic extensions
+$M^+,M^-/\Q$, respectively totally real and totally
+imaginary, a positive integer $m$ and a polynomial
+$F\in\Z[T,W_1,\ldots,W_m]$ such that for every
+subring $R$ containing $1$ of either field and
+every $t\in R$,
+\[
+       t\in\Z \quad\Longleftrightarrow\quad
+                  \exists w\in R^m\quad F(t,w)=0.
+\]
+For $t\in\Z$ there are witnesses in $\Z^m$.
+For the real field alone one can take $F$ of
+degree at most four. One many-one reduction
+of the halting problem works for Hilbert's tenth
+problem over all these rings, even with a fixed
+bound on the number of variables.
+\end{theorem}
+
+Here the subrings include every intermediate
+field, every ring of integers and every ring of
+$S$-integers without restriction on $S$.
+In fact the same formula works over a continuum
+of fields produced by the construction. There
+are computable choices with effective enumeration
+of the elements of any bounded absolute height,
+and the set $\mathcal P$ of rational primes ramifying
+anywhere in a chosen extension can satisfy
+$\sum_{p\in\mathcal P}p^{-\epsilon}<\infty$
+for every $\epsilon>0$.
+
+The approach of OpenAI \cite{h10} to the decision
+problem over $\Q$ led to Diophantine definitions of
+$\Z$ over $\Q$. We use Bhargava and Burungale's
+rational theorem \cite[Theorem A]{bb} as an input.
+Their work \cite{bbk} gives a single formula for
+all subrings of any fixed totally real number
+field and, with the $abc$ theorem over number
+fields, the field assertion for every number
+field. Our argument starts from the transfer
+construction of Pasten and Vidaux \cite{pv}.
+For an infinite tower two new issues arise.
+An odd valuation detected in one field can become
+even in the field containing the existential
+witnesses. Also, the degree in the height theorem
+can grow without bound.
+
+We address both issues by the same choice of
+new ramification. Our inputs are OpenAI's effective
+truncated Vojta theorem \cite[Theorem A]{voj}
+and a quantitative twist theorem
+\cite[Theorem 1.1]{tower}, which uses OpenAI's
+ERH and low-corank BSD results \cite{erh,bsd}.
+For comparison, \cite{all} constructs a different
+infinite extension giving a uniform definition in
+the rings of integers while \emph{every} rational
+elliptic curve has infinite rank over the full
+extension. Here a fixed elliptic curve will have
+positive finite rank.
+
+\section{The height and contact requirements}\label{height}
+
+Fix a prime $\ell>31$, distinct from $389$.
+A further lower bound on $\ell$ will enter only
+in the construction of the fields. Use
+\[
+     G(T)=7\Phi_\ell(8T),\qquad d=\ell-1 ,
+\]
+where $\Phi_\ell$ is the cyclotomic polynomial.
+For integers $n$ we have $G(n)>0$ and
+$G(n)\equiv7\bmod8$. This choice also lets us use
+the square-denominator criterion in the current
+version of \cite{bb} directly.
+
+For a number field $K$ write
+$d(K)=\log|\Disc K|/[K:\Q]$, and use absolute
+logarithmic projective height $h$. For $x\in K$
+and $G(x)\ne0$ let $N_K(x)$ be the sum of
+$\log\Nm\pp/[K:\Q]$ over primes $\pp\nmid 14\ell$
+of $K$ where $v_\pp(G(x))>0$, and let
+$N'_K(x)$ keep only positive \emph{odd}
+valuations. Valuations here are integer normalized.
+We use $\pp$ for a prime ideal.
+
+
+\begin{lemma}\label{heightbound}
+For every positive integer $j$ there is an
+effectively computable positive integer $C_j$
+depending only on $\ell,j$ such that for
+$K=\Q(x)$ of degree at most $2^j$ and $G(x)\ne0$,
+\[
+        N'_K(x)\ \ge\
+              (d-6)h(x)-2d(K)-C_j .
+\]
+\end{lemma}
+\begin{proof}
+Apply \cite[Theorem A]{voj} over $\Q$ on the
+projective line with reduced divisor cut out by
+the homogenization of $G$, big bundle
+$\mathcal O(1)$, tolerance one and the indicated
+degree bound, excluding $2,7,\ell$. This gives
+\[
+                  (d-3)h(x)\le N_K(x)+d(K)+O_j(1)
+\]
+effectively. Indeed the log canonical bundle
+is $\mathcal O(d-2)$, and the displayed count
+is the truncated reduction count since the
+leading coefficient is a unit outside the
+exclusions. Absorb the finite computable
+exceptional set by increasing the constant using
+a bound on the heights of its points.
+At every positive valuation $v$ we have
+$\one_{v\ {\rm odd}}\ge2-v$. Consequently
+\[
+                N'_K(x)\ge 2N_K(x)-h(G(x))
+\]
+by the product formula. Use $h(G(x))\le d h(x)
++\log\|G\|_1$, with $\|G\|_1$ the coefficient sum
+in absolute value, to finish.
+\end{proof}
+
+Suppose that distinct signed squarefree integers
+$D_1,D_2,\ldots$ satisfy the following conditions:
+\begin{enumerate}
+\item $D_j\equiv1\bmod8$, their absolute values
+are pairwise coprime and exceed one, and their
+prime divisors exceed $389$ and $\ell$. For
+each prime $p$ dividing any one of them,
+\begin{equation}\label{avoid}
+                       p\not\equiv \pm1\bmod\ell .
+\end{equation}
+\item They grow sufficiently fast that
+\begin{equation}\label{growth}
+      \log |D_j|\ge
+            100(C_j+j+1)+\sum_{i<j}\log|D_i|.
+\end{equation}
+\end{enumerate}
+Write $M_j=\Q(\sqrt{D_1},\ldots,\sqrt{D_j})$,
+$M_0=\Q$, $M=\bigcup_j M_j$.
+
+\begin{lemma}\label{odd}
+If $x\in M\setminus\Q$ and $K=\Q(x)$, then
+\[
+                        N'_K(x)>2h(x)+\log2.
+\]
+Every prime in this sum lies above a rational
+prime unramified throughout $M$.
+\end{lemma}
+\begin{proof}
+The polynomial $G$ has no roots in $M$, since
+$\Q(\zeta_\ell)$ has Galois group of exponent
+greater than two. At any odd prime of a
+multiquadratic field the residue degree is at most
+two, since the residue Galois group is cyclic of
+exponent at most two. Thus a root of $G$ modulo
+a prime over $p\nmid 14\ell$ gives a primitive
+$\ell$-th root of unity in $\F_{p^2}$. Condition
+\eqref{avoid} proves the unramified assertion.
+
+Take the least $j$ with $x\in M_j$. The involution
+$\sigma$ changing only the last sign moves $x$.
+At every $p\mid D_j$ and every prime above it
+in $M_j$, this involution generates the inertia
+group, of order two. Thus $x$ and $\sigma x$
+have the same reduction on $\PP^1$ there, including
+at poles. Their local logarithmic proximity,
+using the sup norm in homogeneous coordinates,
+contributes in total at least $\tfrac12\log |D_j|$
+after normalization. Indeed the determinant
+of locally primitive representatives has positive
+valuation at these places. The residue degrees
+above each $p$ sum to $[M_j:\Q]/2$.
+The product formula on the determinant, with the
+triangle inequality at infinity, gives
+\begin{equation}\label{gap}
+       \tfrac12\log|D_j|
+           \le h(x)+h(\sigma x)+\log2=2h(x)+\log2 .
+\end{equation}
+The normalized discriminant satisfies
+\[
+       d(K)\le d(M_j)=\tfrac12\sum_{i\le j}\log|D_i|
+                 \le\log|D_j|\le4h(x)+2\log2 .
+\]
+Here all the ramification is tame of index two
+at the displayed primes and two is split. Now
+Lemma~\ref{heightbound} gives a lower bound
+$(d-14)h(x)-C_j-4\log2$. By \eqref{growth},
+\eqref{gap} and $\ell>31$ this is strictly
+larger than $2h(x)+\log2$.
+\end{proof}
+
+This is the step requiring degree-dependent
+effectivity. The allowed degree in
+Lemma~\ref{heightbound} uses only the argument
+$x$. The degree of the field needed for any
+later existential witnesses will be immaterial.
+
+\section{Keeping a curve fixed in rank}\label{construct}
+
+We recall a consequence of \cite[Theorem 1.1 and
+Section 7]{tower}. There is an absolute $c>0$
+such that for every fixed elliptic curve $A/\Q$
+with mod-two image $S_3$, the number of signed
+squarefree $D$ of absolute value at most $X$
+for which $A^D$ has $2^\infty$-Selmer corank
+greater than one is
+\begin{equation}\label{saving}
+                       O_A(X(\log X)^{-c}).
+\end{equation}
+The low-corank conclusion is the event used in
+the proof there, where the successive radical
+dimensions reach zero or one. One may use the
+theorem with conductor exponent bound one for
+every fixed $A$ by taking $X$ large enough.
+The constant $c$ need not depend on $A$.
+A finite fixed list of curves costs only a
+finite union bound.
+
+Choose $\ell$ as above so large that
+\[
+                         \delta=\frac2{\ell-1}<c.
+\]
+We will prescribe the signs of the $D_j$ arbitrarily.
+At $389$ require the positive ones to be local
+squares and the negative ones to be nonsquare
+units.
+
+\begin{lemma}\label{sieve}
+Fix any positive integer $H$ prime to $\ell$,
+any invertible residue class $a\bmod H$, a
+positive integer $j$ and $\eta>0$. For sufficiently
+large fixed $B$, at least
+\[
+                         \gg X(\log X)^{-\delta}
+\]
+positive squarefree $D\le X$ lie in that class,
+have all prime divisors above $B$ satisfying
+\eqref{avoid}, and satisfy
+$\sum_{p\mid D} p^{-1/j}<\eta$.
+The implicit constant can depend on the fixed
+parameters including $B$.
+\end{lemma}
+\begin{proof}
+Take $B$ above $\ell$ and all prime divisors of $H$.
+For fixed small $\alpha>0$ choose a squarefree
+integer $u$ from the allowed primes in $(B,X^\alpha]$,
+with weight $1/u$. By Mertens' theorem for fixed
+progressions the total weight is
+\[
+                  \prod_{p\ {\rm allowed}}(1+1/p)
+                                  \gg_B (\log X)^{1-\delta}.
+\]
+Under this normalized weight the mean of $\log u$
+is at most $\alpha\log X+O(1)$ by the ordinary
+prime sum. The mean of $\sum_{p\mid u}p^{-1/j}$
+is at most $j B^{-1/j}$. By choosing $\alpha$
+small and $B$ large, at least half the weight
+has $u\le X^{1/3}$ and sum less than $\eta/2$.
+
+For each such $u$ take a prime
+$X/(2u)<p\le X/u$ congruent to $a/u\bmod H$
+and $2\bmod\ell$. The prime number theorem
+for fixed progressions gives
+$\gg_{H,\ell} X/(u\log X)$ choices uniformly
+since the lower endpoint tends to infinity.
+The resulting $D=up$ have the desired properties
+for large $X$, and $p$ is the unique largest
+prime. Summing proves the claim.
+\end{proof}
+
+
+Use again the curve of \cite[Section 3]{all},
+\[
+                      E:\ y^2+y=x^3+x^2-2x .
+\]
+It has positive rank over $\Q$, root number
+one, conductor $389$, and split multiplicative
+reduction there. Its two-division cubic
+$4x^3+4x^2-8x+1$ has no root modulo five
+and its discriminant has squareclass $389$.
+Thus the two-torsion image is $S_3$, unchanged
+under any quadratic twist. The local condition
+at $389$ makes $W(E^{D})=1$ for every product
+of our signed generators. Indeed for squarefree
+$D$ prime to $2\cdot389$ and $D\equiv1\bmod8$,
+the twist sign ratio is
+$\sgn(D)(D/389)$ by the local identity in
+\cite[Section 3]{elem}.
+
+At stage $j$ keep all previous choices fixed.
+Apply Lemma~\ref{sieve} with $H=8\cdot389$,
+a residue for $|D_j|$ giving the required
+signed classes at two and $389$, $\eta=2^{-j}$,
+and $B$ larger than all previous prime factors.
+In \eqref{saving} use the curves $E^a$ with
+$a$ running through all products of the
+previous generators. Since $\delta<c$, there
+are arbitrarily large choices obeying both
+the sieve conditions and \eqref{growth} such
+that every $E^{aD_j}$ has corank at most one.
+By \cite{bsd}, on this event the algebraic
+rank equals the analytic rank and is at most
+one. The positive sign forces both to be zero.
+
+Consequently $E(M_j)$ has the same rank as
+$E(\Q)$ by character decomposition, for every
+$j$. There is a fixed positive integer $m_0$
+independent of all choices such that
+\begin{equation}\label{group}
+                  m_0 E(M)\subseteq E(\Q).
+\end{equation}
+In fact the torsion over $M$ is killed by
+$m_0=\#E(\F_{3^4})\cdot\#E(\F_{5^4})$, using
+prime-to-residue-characteristic injectivity at
+both good primes and residue degrees dividing
+four. For each point $P$ over $M$, $gP-P$
+is torsion for every Galois element $g$ by
+rank equality on a finite layer. This proves
+\eqref{group}.
+
+Take all signs positive for $M^+$ and all
+negative for $M^-$. More generally, there are
+infinitely many choices at every stage for
+any prescribed signs. To get a continuum of
+fields, build a binary tree of finite prefixes,
+always excluding the prime divisors used
+anywhere earlier in the construction of the
+tree. Enumerate its vertices level by level.
+Two distinct paths then have different sets
+of ramified primes. The same $\ell$ and $m_0$
+work throughout.
+
+For fixed $\ell$ sufficiently large and a
+computable sign pattern, one can alternatively
+choose a computable sequence directly. The
+constants in \eqref{growth} are effective, and
+we may impose a strictly larger explicit lower
+bound. The required finite list of corank
+certificates can be found by dovetailed search
+as in \cite[Lemma 2.1]{all}. The argument gives
+computable fields for every sufficiently large
+fixed prime $\ell$ without requiring an explicit
+threshold for $\ell$. The height bound \eqref{gap}
+and \eqref{growth} bound the necessary layer
+effectively for every height cutoff. Ordinary
+effective Northcott finiteness in that layer
+then gives the listing assertion. The ramification
+sum follows from the condition with $\eta=2^{-j}$.
+
+One can additionally apply \eqref{saving} at
+stage $j$ to the twists by all old products
+of the first $j$ curves in an enumeration of
+the rational elliptic curves with $S_3$ two-torsion
+image. Thus for each such curve over every resulting
+field all but finitely many character twists
+have exact BSD and rank zero or one according
+to their sign. The rank slope formula on every
+infinite subfield from \cite[Theorem 1.2]{all}
+applies to each of these curves by the same
+character argument.
+
+\section{The existential transfer}
+
+Here we adapt \cite[Sections 3--7]{pv}. Use the
+predicate $\Phi(c)$ given by
+\begin{equation}\label{phi}
+        \exists s,t,z\qquad (1-c)(s^4-c^2)(t^4-c^2)=z^2 .
+\end{equation}
+In any discretely valued field this precludes
+negative odd valuation of $c$. Indeed $1-c$
+would have odd valuation and each difference
+of fourth and second powers would have finite
+even valuation since the two valuations differ.
+For existence we use \cite[Lemma 2.2]{bb}:
+if $c\in\Q$ has square denominator in lowest
+terms, $0<c<1$, $v_2(c)\ge3$ and its squarefree
+part is $7\bmod8$, there are rational witnesses
+in \eqref{phi}.
+
+Take $\xi=-x/y$ on the displayed integral
+minimal model of $E$, a local parameter at
+the identity. Write
+\[
+    \Gamma=m_0 E(M),\quad
+    \Gamma^\circ=\{P\in\Gamma\setminus\{O\}:x(P)y(P)\ne0\},
+       \qquad
+    A=\{\xi(U)/\xi(V):U,V\in\Gamma^\circ\}.
+\]
+These conditions are existential by the algebraic
+group law, using finitely many affine charts.
+In particular $A\subset\Q^\times$ by \eqref{group}.
+For the construction of witnesses we use only
+points in $m_0 E(\Q)$, so all their existential
+witnesses can be taken rational.
+
+\begin{lemma}\label{approx}
+For each integer $k$, positive integer $H$ and
+nonempty real open interval $I$, there is
+$\lambda\in A$ with rational witnesses such
+that $\lambda\in I$ and
+$\lambda-k\in H\Z_p$ for every $p\mid H$.
+\end{lemma}
+\begin{proof}
+Choose a nontorsion $V\in m_0 E(\Q)$ in
+the identity component at infinity and sufficiently
+close to the origin at every $p\mid H$ that
+the formal group is defined and $\xi(V)\in H\Z_p$
+there. Such multiples exist by finite index
+of these open subgroups. For any nonzero
+integer $a\equiv k\bmod H$ the formal group gives
+$\xi([a]V)/\xi(V)\equiv a\bmod H\Z_p$.
+By taking $a$ in that progression the points
+$[a]V$ are dense on the real identity circle,
+since $[H]V$ is nontorsion. We can first choose
+$V$ arbitrarily close to the identity also at
+infinity by the same density, avoiding the
+finitely many excluded points. Thus $\xi(V) I$
+meets the real local parameter neighborhood
+in an open interval, and we may choose $[a]V$
+in it with nonzero finite coordinates. This
+proves the lemma.
+\end{proof}
+
+Define a predicate in $M$ by
+\begin{equation}\label{theta}
+  \Theta(t):\quad
+     G(t)\ne0,\qquad \exists\lambda,\beta\in A,\quad
+     \Phi\left(\frac{(\lambda-G(t))^2}{G(t)^3}\right),\qquad
+     \Phi\left(\frac{(\beta-t)^2}{\lambda}\right).
+\end{equation}
+
+\begin{lemma}\label{predicate}
+Every integer satisfies \eqref{theta} with rational
+witnesses. Every element of $M$ satisfying it
+is rational.
+\end{lemma}
+\begin{proof}
+Let $t=n\in\Z$, $g=G(n)$. Use Lemma~\ref{approx}
+to take $\lambda$ positive and real-close to,
+but distinct from, $g$, and congruent to $g$
+at the primes of $8g^2$ with the indicated
+precision. Then $c_1=(\lambda-g)^2/g^3$ has
+square denominator because it is integral
+at $p\mid g$ and has even valuation elsewhere.
+It lies in $(0,1)$, has valuation at least
+six at two and squarefree part $7\bmod8$
+since $g\equiv7\bmod8$.
+Write $\lambda=A_1/A_2$ in lowest terms
+with positive integers $A_1,A_2$. Take
+$\beta\in A$ real-close to but distinct from
+$n$ and congruent to $n$ at the primes of
+$8 A_1 A_2$ with that precision. Then
+$c_2=(\beta-n)^2/\lambda$ has the same four
+properties. For the last one use
+$\lambda\equiv7\bmod8\Z_2$ and that odd
+two-adic unit squares are one modulo eight.
+Apply \cite[Lemma 2.2]{bb} twice.
+
+
+Conversely suppose $t\in M\setminus\Q$
+satisfies \eqref{theta}. Let $K=\Q(t)$
+and take a finite layer containing $t$ and
+all witnesses. Let $\pp$ of $K$ contribute
+to $N'_K(t)$ and write $p$ for the prime below
+it. By Lemma~\ref{odd}, $p$ is unramified in
+the whole tower. Hence the odd valuation
+$e=v_\pp(G(t))>0$ stays odd at every place
+over $\pp$ in the witness field.
+At such a place the first test is on
+$G(t)^{-1}(\lambda/G(t)-1)^2$.
+By the negative odd valuation exclusion
+$\lambda/G(t)-1$ has positive valuation
+(including the case of equality to zero).
+Thus $v_p(\lambda)=e$ since $\lambda$ is rational.
+At every $\qq$ of $K$ over $p$ we therefore have
+$v_\qq(\beta-t)>0$ by the second test, again
+using unramifiedness in the witness field.
+
+Choose $\sigma\in\Gal(K/\Q)$ moving $t$.
+Since $\beta$ is rational we have
+$v_\qq(t-\sigma t)>0$ at every such $\qq$.
+Consequently
+\[
+            N'_K(t)\le h(t-\sigma t)
+                                \le 2h(t)+\log 2,
+\]
+contradicting Lemma~\ref{odd}.
+\end{proof}
+
+\section{Every subring}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Taking quotients of values of $\Theta$ defines
+$\Q$ in $M$ by Lemma~\ref{predicate}. Every
+rational input has rational witnesses.
+Take the Diophantine definition of $\Z$
+over $\Q$ from \cite[Theorem A]{bb}, imposing
+this definition of $\Q$ on the input and all
+the variables in that definition. The result
+defines $\Z$ in $M$ and has rational witnesses
+for every integer input. All formulas so far
+use only rational constants, conjunctions and
+disjunctions of polynomial conditions and
+existential quantification. Over the field
+rewrite inequations using inverses, encode
+finite disjunctions by idempotents and clear
+constant denominators.
+
+To obtain witnesses in $\Z$, replace each
+auxiliary variable by a quotient of two new
+variables and multiply out denominators.
+The denominator $b$ must be nonzero, now
+by a test admitting integer witnesses for
+every nonzero integer. Use
+\begin{equation}\label{intercept}
+         \exists v,w\qquad
+           (v^2-17)(v^2-89)(v^2-17\cdot89)=bw .
+\end{equation}
+None of the three square roots belongs to
+$M$, by ramification. Yet the product on the
+left has a root modulo every nonzero integer.
+Indeed $17$ and $89$ are one modulo eight
+and are squares at one another, since
+$89\equiv4\bmod17$. At every remaining
+odd prime at least one of the three units is
+a square. Hence there is a local integral root
+at each prime, and the Chinese remainder
+theorem suffices. Thus \eqref{intercept}
+forces $b\ne0$ for all inputs over $M$ and
+can be witnessed over $\Z$ for every desired
+denominator. This gives a finite system with
+integer coefficients and integer witnesses
+for every true input. Its soundness over $M$
+and completeness over $\Z$ give both directions
+over every intermediate ring.
+
+For one polynomial, combine the equations
+by the norm of a linear combination in the
+power basis of a $2^a$-th root of $17$, with
+$2^a$ at least their number. Irreducibility
+over every finite layer follows by Eisenstein
+at any prime over $17$, so also over $M$.
+The norm polynomial is integral and vanishes
+exactly when all entries vanish. On the
+totally real fields one can instead introduce
+variables for intermediate products and take
+a sum of squares of the resulting quadratic
+equations. Integer witnesses remain available.
+
+Finally fix an integer polynomial representing
+the halting set over $\Z$ by the
+Davis--Putnam--Robinson--Matiyasevich theorem.
+Impose the new definition on its finitely
+many unknowns and combine equations as above.
+The same reduction works in every indicated
+ring, with fixed variable count.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{h10} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Hilberts-tenth-problem-over-the-rational-numbers-October-6-2026/main.pdf}
+{Hilbert's tenth problem over the rational numbers},
+6 October 2026.
+\bibitem{bb} M. Bhargava and A. Burungale,
+\href{https://arxiv.org/abs/2611.16130v2}
+{A Diophantine definition of $\Z$ in $\Q$}.
+\bibitem{bbk} M. Bhargava and A. Burungale,
+\href{https://arxiv.org/abs/2612.08971}
+{Hilbert's tenth problem over totally real number fields}.
+\bibitem{pv} H. Pasten and X. Vidaux,
+\href{https://arxiv.org/abs/2611.24748}
+{On Hilbert's tenth problem for number fields}.
+\bibitem{tower} Companion paper, \href{tower.pdf}
+{One matrix for a cube of twists}.
+\bibitem{all} Companion paper, \href{all-curves.pdf}
+{One multiquadratic field for every elliptic curve}.
+\bibitem{elem} Companion paper, \href{elementary.pdf}
+{The rank table of a multiquadratic field}.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026.
+\end{thebibliography}
+\end{document}
+

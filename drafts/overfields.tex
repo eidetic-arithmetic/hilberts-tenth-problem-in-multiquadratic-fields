@@ -1,0 +1,744 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\kt}{\kappa}
+\newcommand{\WT}{\mathcal W}
+\newcommand{\quo}{\mathrm{fin}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\hh}{h_2}
+\title{Diophantine definitions above an arbitrary number field\\
+\large Sparse towers with a fixed Mordell--Weil group}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Above any finite list of number fields we construct
+an infinite algebraic extension $M$ and one integer
+polynomial defining the rational integers in
+\emph{every} unital subring of $M$, including $M$
+itself. Integer witnesses suffice. After at most
+one preliminary quadratic extension of the compositum,
+the tower is multiquadratic and can split any prescribed
+finite set of places. A fixed rational elliptic curve
+has positive rank and its entire group over the base
+remains unchanged. We derive the stability from
+higher Selmer pairings on products of primes of
+prescribed splitting type. Control of the ramified
+support lets us recognize a portion of the base
+field by odd valuations even when witness degrees
+are unbounded.
+\end{abstract}
+
+\section{Statement}
+\begin{theorem}\label{main}
+Let $K_0$ be any number field and $T$ a finite
+set of places of $K_0$. There exist
+\begin{enumerate}
+\item an extension $K/K_0$ of degree at most two
+and an infinite multiquadratic extension $M/K$,
+with $T$ completely split at every level and
+with all real places preserved,
+\item an elliptic curve $E/\Q$ with
+$0<\rk E(\Q)$ and $E(M)=E(K)$,
+\item an integer polynomial $F$ in $1+m$ variables
+such that for every unital subring $R\subseteq M$
+and $x\in R$,
+\[
+           x\in\Z\quad\Longleftrightarrow\quad
+                  (\exists w\in R^m)\;F(x,w)=0 .
+\]
+For $x\in\Z$ there are witnesses in $\Z^m$.
+If $K_0$ has a real embedding the degree can
+be at most four.
+\end{enumerate}
+One can take $M$ computable with effective
+Northcott finiteness, and the rational primes
+under all finite ramification can satisfy
+$\sum p^{-\epsilon}<\infty$ for every $\epsilon>0$.
+For fixed $K_0$, $K,E,F$ may be taken independent
+of the split places in the multiquadratic step.
+A continuum of distinct fields work for the
+same $K,E,F$. The same fixed-variable reduction
+of the halting problem works for Hilbert's tenth
+problem over all indicated rings.
+\end{theorem}
+
+For a finite list take $K_0$ to be the compositum.
+We use the result of Bhargava and Burungale
+\cite[Corollary 1.4]{bbk} on each single number
+field, with the number-field $abc$ input supplied
+by OpenAI \cite[Theorem A]{voj}. For polynomial
+contacts we use the full effective bounded-degree
+theorem of \cite{voj}. The construction in
+\cite{fields} over $\Q$ used a sieve with a
+logarithmic saving from a quantitative Goldfeld
+theorem. Here we obtain the necessary primes
+directly in a product with a fixed number of
+factors. For this we use the residual matrix
+and last-switch arguments of \cite{un,real},
+with effective Chebotarev from \cite{lo,erh}.
+No Birch--Swinnerton-Dyer input over number
+fields is needed. In particular the argument
+works over totally imaginary fields.
+
+\section{Twisting at inert primes}
+
+For an elliptic curve $A/K$ put
+$\hh(A/K)=\operatorname{corank}_{\Z_2}
+\Sel_{2^\infty}(A/K)$. Use absolute norm $\Nm$
+and denote by $F_\pp$ an arithmetic Frobenius.
+
+\begin{proposition}\label{slots}
+Let $K$ be a number field. Let $A_i/K$ be a fixed
+finite list of elliptic curves with the same
+two-torsion module $V$ of Galois image $S_3$.
+Fix a cyclic extension $L/K$ of prime degree
+greater than three, and a finite set of places
+$\Sigma_0$ containing the infinite, dyadic, bad
+and $L$-ramified places. Then for any sufficiently
+large fixed $k$ and all sufficiently large $X$,
+there is a quadratic character $\chi$ trivial at
+$\Sigma_0$, ramified at exactly $k$ primes, one
+in each norm interval $[2^aX,2^{a+1}X)$ for
+$0\le a<k$. Each is of degree one over $\Q$,
+has Frobenius of order three on $V$ and does
+not split in $L$. Simultaneously for all $i$,
+\[
+           \hh(A_i^\chi/K)\le1,\qquad
+           \hh(A_i^\chi/K)\equiv\hh(A_i/K)\pmod2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Enlarge $\Sigma_0$ to a fixed $\Sigma$ killing
+the ideal class group modulo two. Write
+$V_\Sigma$ for the quadratic characters unramified
+off $\Sigma$. For $\pp\notin\Sigma$ use the class
+$\delta_\pp$ of \cite[Lemma 2.2]{real}, ramified
+outside $\Sigma$ just at $\pp$. Recall its construction.
+The localization of $V_\Sigma$ in the sum of
+local square classes at $\Sigma$ is injective
+by the ideal class assumption, and maximal
+isotropic by reciprocity and the unit dimension
+formula. Choose a complementary subspace.
+The class of $\pp$ in the localized ideal class
+group is a square. Thus we may take a generator
+up to squared ideals, and adjust it uniquely by
+$V_\Sigma$ so its localizations $u_\pp$ lie in
+the complement. By reciprocity with $V_\Sigma$
+we have $u_\pp=0$ precisely if $F_\pp$ annihilates
+$V_\Sigma$. In this case
+\[
+               \delta_\pp(F_\qq)=\delta_\qq(F_\pp)
+                          \quad(\qq\notin\Sigma,\ \qq\ne\pp)
+\]
+in additive notation.
+
+Sample the $k$ primes independently and uniformly
+with the indicated local types and $u_\pp=0$.
+Each interval has $\gg X/\log X$ choices.
+Indeed the order-three element restricts trivially
+to any elementary abelian two-quotient, while
+$L$ is disjoint from the compositum of the
+two-torsion and quadratic fields by degree.
+Primes of higher residual degree cost $O_K(\sqrt X)$.
+Set $\chi=\sum_\pp\delta_\pp$ over the sample.
+
+Fix one $A=A_i$. At each sampled prime the
+groups $H^a(K_\pp,V)$ vanish, by the order-three
+action, local duality and Euler characteristic.
+Thus
+\[
+        S=\Sel_2(A/K)=\Sel_2(A^\chi/K)
+\]
+as actual subspaces, using splitting at $\Sigma$
+and unramified local conditions elsewhere.
+Write $r=\dim S$. Denote by $S_j\subset S$ the
+image of $\Sel_{2^j}(A^\chi/K)$ and $s_j$ its
+dimension. The alternating successive obstruction
+pairing $\beta_j$ on $S_j$ has radical $S_{j+1}$
+and $s_j$ decreases to $\hh(A^\chi/K)$
+\cite[Proposition 2.1]{un}. The limit statement
+uses $V(K)=0$, so these finite Selmer groups
+give the $2^j$-torsion of the full one. All
+dimensions have the same parity as $r$, also
+that of $\hh(A/K)$.
+
+For fixed $j\le k$ and independent $x,y\in S$ we
+claim
+\begin{equation}\label{signed}
+ \EE\left[\one_{x,y\in S_j}(-1)^{\beta_j(x,y)}\right]=o(1),
+\end{equation}
+the summand taken as zero outside the indicated event.
+We detail the scope of the cited switching argument
+because of the prescribed prime conditions.
+Freeze the last $k-j$ primes and partition the
+other slots by the individual quadratic symbols
+at these frozen primes. Choose split probes for
+$x,y$ and for completing the coordinates of
+$S$, as in \cite[Section 3]{un} and
+\cite[Section 6.1]{real}. The first probe takes
+$x,y$ to a basis of $V$ and together the probes
+send them to $e_1,e_2$ in $\F_2^r$. Indeed
+$H^1(S_3,V)=0$ by the normal order-three subgroup,
+and on the kernel of the action on $V$ the
+evaluations of a basis of $S$ fill $V^r$ by
+simplicity and $\operatorname{End}_{S_3} V=\F_2$. This image
+is generated by commutators, so one can impose
+splitting on $K(\sqrt{-1})$ too. Probes may be
+chosen fixed since $S$ is fixed. At these probes
+partition each slot by its individual symbols,
+again ordinary quadratic tests by reciprocity.
+The changes of character in one slot are now
+trivial at all fixed places and the probes.
+
+On each resulting product, the evaluations $B$
+of the group-ring matrix of
+\cite[Proposition 2.1]{un}, over $K$ as in
+\cite[Section 6.1]{real}, give the kernels
+$\ker(B\bmod 2^j)$ for the finite Selmer groups,
+compatibly with reduction. Use precision $j+1$.
+Thus membership in \eqref{signed} depends only
+on $B\bmod 2^j$. On that event choose a lift
+$e_1+2w$ in the kernel deterministically from
+these residues. By the obstruction formula,
+with $e(z)=\exp(2\pi\sqrt{-1}z)$, the sign is
+\[
+     e\left(\frac{B_{21}}{2^{j+1}}+
+                        \frac{(Bw)_2}{2^j}\right).
+\]
+Hence the summand is the top phase
+$e(B_{21}/2^{j+1})$ times a bounded function of
+$B\bmod2^j$. Its finite Fourier expansion costs
+$O_{r,k}(1)$ since the initial dimension is fixed.
+
+
+For each Fourier term apply \cite[Lemma 4.1]{un}
+as transferred in \cite[Section 6.1]{real}.
+Here is why the extra restrictions do not
+affect that proof. After partitioning by pairwise
+quadratic symbols, doubling each of the $j$ slots
+eliminates all terms linear in $B$ at precision
+$j$ and leaves the residual graph entry of the
+cube at precision $j+1$. The interchanges are
+independent by disjoint ramification and trivial
+at the other switched primes by the symbol
+conditions at every vertex. The vanishing of
+local cohomology at the slots persists over
+the switch field since residue degrees are
+powers of two. For the last pair of primes the
+remaining sign is the product of two Frobenius
+signs with separate symbol restrictions. The
+governing group in the last-switch proof is
+an extension of a subgroup of
+$S_3\times(\Z/2)^{j-1}$ by a two-group, before
+adjoining further quadratic tests. Its central
+commutator interchanges signs preserving these
+tests and the order-three condition. In
+particular the degree is prime to $[L:K]$, so
+this commutator with trivial action on $L$
+still interchanges signs after our additional
+restriction. Each field used for prime counting
+has bounded degree for fixed data and $k$.
+It ramifies only on fixed support and boundedly
+many moving primes of norm $O_k(X)$ as in the
+cited lemma, hence has log discriminant $O(\log X)$.
+Chebotarev \cite{lo,erh} therefore gives $o(1)$
+error in conditional means on every occupied
+symbol class in these dyadic intervals. Omitting
+higher-degree primes and repeated choices within
+a doubled slot costs $o(1)$ as well. All these
+estimates are uniform in the frozen choices.
+This proves \eqref{signed}, including $j=1$.
+
+Put $T_2(s)=(2^s-1)(2^s-2)$, the number of
+ordered independent pairs. Both members surviving
+to $S_{j+1}$ implies the sign at step $j$ is
+positive. Thus \eqref{signed} gives
+\[
+       \EE T_2(s_{j+1})\le\tfrac12\EE T_2(s_j)+o(1),
+       \qquad
+       \Prob(\hh(A^\chi/K)\ge2)
+          \le \frac{2^{-k} T_2(r)}6+o(1).
+\]
+Choose $k$ making the sum of the main terms
+over the finite list less than one and then
+take $X$ large. This proves the proposition.
+\end{proof}
+
+\section{A curve stable over the tower}
+
+Choose primes $p,q\ge5$ split completely in $K_0$,
+distinct and with $p\equiv1\bmod3$. There is a
+curve over $\Q$
+\[
+                 E:\quad y^2=x^3+A x+B^2
+\]
+with positive odd integers $A,B$ chosen as follows.
+Take $A=0$ and $B$ a noncube modulo $p$.
+Modulo $q$ take $A=-1-B^2$ and $1+4B^2$
+a nonsquare, possible by the quadratic character
+sum $-1$. The cubic is irreducible modulo $p$
+and has factorization
+$(x-1)(x^2+x-B^2)$ of type $(1,2)$ modulo $q$.
+Hence the image on two-torsion over $K_0$ is $S_3$.
+Also $P=(0,B)$ is nontorsion by Lutz--Nagell,
+since $x(2P)=A^2/(4B^2)$ is nonintegral.
+
+Take $K=K_0$ if $\hh(E/K_0)$ is even. In all
+cases we may instead take a quadratic extension
+$K/K_0$ split at $T$, the infinite, dyadic and
+bad places, ramified at a fresh good odd place.
+Weak approximation supplies such an extension.
+It preserves the $S_3$ image by the new ramification.
+Moreover
+\[
+                       \hh(E/K)\equiv0\pmod2 .
+\]
+Indeed for $\psi$ the associated character,
+restriction of scalars and isogeny invariance
+give $\hh(E/K)=\hh(E/K_0)+\hh(E^\psi/K_0)$.
+Here one can use the isogeny of the restriction
+of scalars with $E\times E^\psi$ and Shapiro
+for global and local Kummer conditions.
+By \cite{kmr} the parity difference over $K_0$
+is the sum, at the ramified primes, of
+$\dim E[2]^{F_\pp}$ modulo two, since the
+good odd ramified condition is transverse to
+the unramified one. This dimension modulo two
+equals the sign character of the permutation
+on the three nonzero two-torsion points.
+The sum vanishes by reciprocity of the sign
+character against $\psi$, which is split at
+all its possibly ramified places. As in the
+proposition the residual dimension has the
+parity of the corank.
+
+Choose $\ell>31$ prime, $\ell\equiv1\bmod5$,
+unramified in $K$, and use the degree-five
+subfield $L/K$ of $K(\zeta_\ell)$. The latter
+cyclotomic extension has degree $\ell-1$ by
+total ramification over $\Q$ at $\ell$.
+Take two primes $P_1,P_2$ of $\Q$ unramified
+in $K$, distinct and one modulo eight with
+$P_2\equiv1\bmod P_1$. Put all primes over
+$P_1,P_2,\ell$ into the splitting requirements
+for $M/K$. Choose two good places $v_1,v_2$
+of $K$ of distinct odd residue characteristics
+and likewise require splitting there. Write
+\[
+           m_0=\# E(k_{v_1})\,\# E(k_{v_2}),
+\]
+where $k_v$ denotes the residue field. Require
+splitting at primes over $2m_0$, at all bad
+and infinite places and all places over $T$.
+
+Starting at $M_0=K$, choose $\chi_n$ to give
+$M_n=M_{n-1}K(\sqrt{\chi_n})$, identifying
+characters with square classes. Apply
+Proposition~\ref{slots} to all the
+$A_i=E^\eta$ for products $\eta$ of the
+previous characters. Include the required
+split places and the places over every
+previously used rational prime of ramification
+in $\Sigma_0$. Every $A_i$ has even corank,
+by induction starting with $E$. Thus every
+twist $E^{\eta\chi_n}$ has corank and rank zero.
+Writing $M=\bigcup M_n$, disjoint fresh
+ramification gives $[M_n:K]=2^n$. Character
+decomposition gives equality of the ranks
+over $M_n$ and $K$ for every $n$.
+
+In fact $E(M)=E(K)$. The integer $m_0$ kills
+all torsion over $M$ by injectivity of
+prime-to-residue-characteristic reduction at
+the two split places. The finite extension
+$K(E[m_0])$ is unramified outside the prescribed
+split places by good reduction. Every nontrivial
+subextension of $M/K$ contains a quadratic
+extension ramified outside them, by construction.
+Thus $M\cap K(E[m_0])=K$. For any $U\in E(M)$
+and $g\in\Gal(M/K)$, $gU-U$ is torsion
+by rank equality, hence lies in $E(K)$. As
+$g^2=1$ it is killed by two, so is zero since
+$E(K)[2]=0$. This proves exact stability.
+
+
+\section{Where the contact primes lie}
+
+Write $d(H)=\log|\Disc H|/[H:\Q]$ for a number
+field $H$, $h$ for absolute logarithmic height,
+and
+\[
+        G(t)=7\Phi_\ell(8t),\qquad d=\ell-1,
+\]
+using the cyclotomic polynomial $\Phi_\ell$.
+This polynomial has no root in $M$ since
+$L\not\subset M$. For $t\in M$ set $H=K(t)$.
+Let $N'_H(t)$ be the sum of $\log\Nm\pp/[H:\Q]$
+over primes $\pp\nmid14\ell$ of $H$ with
+$v_\pp(G(t))$ positive and odd. Valuations
+are integer normalized.
+
+For every $n$ there is an effective positive
+integer $C_n$, depending on $\ell,K,n$, such that
+for $[H:K]\le2^n$,
+\begin{equation}\label{voj}
+           N'_H(t)\ \ge\ (d-6)h(t)-2d(H)-C_n .
+\end{equation}
+Indeed take the reduced divisor of the homogenized
+$G$ on $\PP^1_K$, tolerance one with
+$\mathcal O(1)$, degree bound $2^n$ and the
+primes over $14\ell$ excluded in
+\cite[Theorem A]{voj}. The log canonical
+degree is $d-2$, so $(d-3)h(t)$ is at most
+$d(H)$ plus the count over all positive
+valuations and an effective constant. The
+finite exceptional set can be included by
+increasing this constant using its heights.
+At every positive integer valuation $v$,
+$\one_{v\ \text{odd}}\ge 2-v$. Summing and using
+$h(G(t))\le d h(t)+\log\|G\|_1$ gives \eqref{voj},
+as in \cite[Section 2]{fields}.
+
+At step $n$ write $R_n$ for the ramified primes
+of $\chi_n$ and impose
+\[
+       B_n:=\frac{\sum_{\qq\in R_n}\log\Nm\qq}{[K:\Q]}
+          \ \ge\ 100(C_n+d(K)+n+1)+\sum_{i<n}B_i .
+\]
+This is possible since the primes are arbitrarily
+large. We may also require
+$\sum_{\qq\in R_n}(\Nm\qq)^{-1/n}<2^{-n}$
+since the number of primes is fixed before
+letting their sizes grow. They have degree
+one, proving the desired sparsity.
+
+\begin{lemma}\label{odd}
+If $t\in M\setminus K$ then
+\[
+                        N'_H(t)>2h(t)+\log 2 .
+\]
+Every prime contributing lies over a prime
+of $K$ unramified throughout $M/K$.
+\end{lemma}
+\begin{proof}
+The residue degree in a multiquadratic extension
+divides two, by cyclicity of finite residue
+extensions. At a prime $\qq\in R_i$, $\Nm\qq$
+has nontrivial projection onto the quotient
+of order five of $(\Z/\ell)^\times$ by the
+Frobenius condition in $L$. In particular
+$(\Nm\qq)^2\not\equiv1\bmod\ell$.
+Consequently no prime over $\qq$ can contribute,
+since a root of $G$ modulo it would give a
+primitive $\ell$-th root of unity there.
+
+Let $n$ be least with $t\in M_n$. The involution
+$\sigma$ changing only the last generator moves
+$t$ and is the inertia generator at every prime
+over $R_n$ in $M_n$. Thus $t$ and $\sigma t$
+have identical projective reductions there.
+The product formula on the determinant of their
+homogeneous coordinates gives
+\[
+                  B_n/2\ \le\ 2h(t)+\log 2 .
+\]
+Indeed at these places the determinant of
+locally primitive representatives has valuation
+at least one, with total normalized log weight
+$B_n/2$ by ramification index two. The factor
+two in the triangle inequality is needed only
+at infinity. By tame ramification,
+\[
+          d(H)\le d(M_n)=d(K)+\tfrac12\sum_{i\le n}B_i
+                    \le B_n\le4h(t)+2\log2 .
+\]
+Now \eqref{voj} gives $(d-14)h(t)-4\log2-C_n$
+as lower bound. Since $\ell>31$ and
+$B_n\ge100(C_n+1)$ this exceeds $2h(t)+\log2$.
+\end{proof}
+
+All choices for a computable $M$ can be made by
+finite search. Take the auxiliary quadratic $K$
+regardless of parity and impose strict effective
+margins on the growth conditions. Dovetail the
+search over $k$, prime tuples and certificates
+that the finitely many new coranks are zero.
+As in \cite[Lemma 2.1]{all}, compute finite
+$2^j$-Selmer groups until successive orders agree.
+Here there is no rational two-torsion over $K$.
+Equality certifies zero corank, and the search
+succeeds in this case by the structure of the
+full Selmer group. The finite calculation works
+over $K$ by enumerating cocycles in bounded-degree
+extensions unramified outside two and the bad
+places, using effective Hermite finiteness and
+local Kummer tests on their torsors, exactly as
+over $\Q$. The lower height bound in the last
+proof limits the necessary layer effectively at
+any height cutoff. Effective enumeration there
+is ordinary number-field Northcott finiteness.
+For the continuum assertion construct binary
+choices in order of levels, always excluding
+all rational primes used in any earlier choice.
+Paths have different ramification sets. Neither
+the height test nor the elliptic curve depends
+on the path.
+
+\section{A descent with one-sided witnesses}
+
+The key point is that a predicate defining some
+set between $\Z$ and $K$ suffices. We explain
+why the witnesses on the small side can be
+kept over $\Q$. In any of the constructed $M$ use
+\[
+ \Phi(c):\qquad
+     (\exists s,u,z)\quad (1-c)(s^4-c^2)(u^4-c^2)=z^2 .
+\]
+At any integer-normalized discrete valuation
+a negative odd valuation of $c$ is impossible
+for a solution, by parity of the three factors.
+For $c\in\Q$ with square denominator,
+$0<c<1$, $v_2(c)\ge3$ and squarefree part
+$7\bmod8$, rational witnesses exist by
+\cite[Lemma 2.2]{bb}.
+
+Write $\xi=-x/y$ on an integral minimal equation
+of $E$ over $\Q$, and use
+\[
+        A=\{\xi(U)/\xi(V):U,V\in E(M)
+          \text{ with both affine coordinates nonzero}\}.
+\]
+These are existential conditions over $\Q$.
+Exact group stability gives $A\subset K^\times$.
+The subset obtained using rational points has
+the following approximation property. For every
+integer $a$, positive integer $b$ and nonempty
+open interval $I\subset\R$ it contains some
+$\lambda\in I$ with
+$\lambda-a\in b\Z_p$ for all $p\mid b$.
+Indeed choose a nontorsion rational multiple
+$V$ of $P$ in the real identity component,
+close to the origin both there and at $p\mid b$
+with $\xi(V)\in b\Z_p$. Such multiples exist by
+finite index at the finite places and density
+on the real identity circle. For every nonzero
+$j\equiv a\bmod b$, formal group expansion gives
+$\xi([j]V)/\xi(V)\equiv a\bmod b\Z_p$. By the
+same real density choose $j$ with $\xi([j]V)$
+in the part of $\xi(V)I$ lying in the real
+parameter chart, which is open and nonempty
+by the choice of $V$. The finitely many
+excluded points can be avoided at both steps.
+
+Following \cite{pv,fields}, put
+\[
+ \Theta(t):\qquad G(t)\ne0,\quad
+  (\exists \lambda,\beta\in A)\quad
+       \Phi\left(\frac{(\lambda-G(t))^2}{G(t)^3}\right),
+       \qquad
+       \Phi\left(\frac{(\beta-t)^2}{\lambda}\right).
+\]
+Every $t\in\Z$ has rational witnesses. In fact
+$g=G(t)>0$ satisfies $g\equiv7\bmod8$. Choose
+a rationally witnessed $\lambda\in A$ distinct
+from but real-close to $g$ and approximating
+$g$ with $b=8g^2$ above. Then the first argument
+of $\Phi$ lies in $(0,1)$ and is integral at
+primes dividing $g$, with even valuations
+elsewhere, valuation at least six at two and
+square class $g$. Writing $\lambda=m/n$ with
+$m,n>0$ coprime, choose $\beta$ likewise
+real-close to but distinct from $t$ and
+approximating $t$ with $b=8mn$. The second
+argument lies in $(0,1)$ and is integral at
+primes dividing $mn$, with even valuations
+elsewhere, valuation at least six at two and
+square class $\lambda\equiv7\bmod8\Z_2$.
+Both have the four properties for $\Phi$.
+
+Conversely let $t\in M\setminus K$ satisfy
+$\Theta$, and consider $\pp$ contributing to
+$N'_H(t)$, $\qq$ the place below it in $K$.
+Take a finite layer containing all witnesses.
+By Lemma~\ref{odd} all valuations above $\qq$
+are unramified. The first $\Phi$ forces
+$\lambda/G(t)-1$ to have positive valuation at
+$\pp$, since otherwise the first argument has
+negative odd valuation. Therefore $v_\qq(\lambda)$
+is positive odd. At \emph{every} place of $H$
+above $\qq$ the second $\Phi$ forces $\beta-t$
+to have positive valuation. Take
+$\sigma\in\Gal(H/K)$ moving $t$.
+Since $\beta\in K$ we have $v_\pp(t-\sigma t)>0$.
+Summing gives
+\[
+        N'_H(t)\le h(t-\sigma t)\le2h(t)+\log2 ,
+\]
+contradicting Lemma~\ref{odd}.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Quotients of elements satisfying $\Theta$, with
+denominator nonzero, define a subset $D$ of
+$K$ containing $\Q$, with rational witnesses for
+every rational input. By \cite[Corollary 1.4]{bbk}
+and \cite[Theorem A]{voj} take equations
+$f_j(t,y)=0$ over $K$ defining $\Z$ in $K$.
+As in \cite[Proposition 4.3]{bbk} choose a
+rational basis $\omega_a$ of $K$ and substitute
+$y_i=\sum_a\omega_a u_{ia}$. Expand the polynomial
+coefficients in this basis and clear denominators,
+obtaining a system over $\Z$ in $t,u$. Impose
+membership in $D$ on $t$ and every $u_{ia}$.
+If the system holds over $M$, the coordinates
+are in $K$ and recombination gives a solution
+of the original equations in $K$, whence
+$t\in\Z$. No linear independence over $K$ is
+needed here. Conversely on integer inputs the
+coordinates of witnesses over $K$ are rational,
+and satisfy all the expanded equations by
+independence over $\Q$. We have a definition
+over $M$ with rational witnesses for integers.
+
+Turn inequations into inverse equations over
+$M$, and clear constant denominators. Replace
+each witness by a quotient of two variables
+and multiply out denominators. For each such
+denominator $b$ require
+\[
+          (\exists v,w)\quad
+       (v^2-P_1)(v^2-P_2)(v^2-P_1P_2)=bw .
+\]
+This forces $b\ne0$ since $M/\Q$ is unramified
+over $P_1,P_2$. There are integer witnesses
+for every nonzero integer $b$. The two primes
+are squares at two, each is a square at the other by quadratic
+reciprocity, and at every other odd prime at
+least one of the three units is a square. Apply
+the Chinese remainder theorem at the primes
+of $b$. Thus the system has integer coefficients
+and integer witnesses for all true inputs.
+Soundness over $M$ and completeness over $\Z$
+give the assertion for every subring.
+
+Combine the equations by taking the norm of
+their linear combination in the power basis
+of a $2^a$-th root of $P_1$, choosing $2^a$
+at least their number. The polynomial
+$X^{2^a}-P_1$ remains Eisenstein over each
+finite layer. If $K_0$ has a real embedding,
+$M$ does too, and we can instead use a sum of
+squares after introducing intermediate products
+to make each equation quadratic. All constants
+and the formula are independent of subsequent
+choices of split places. Finally take an integer
+polynomial representing the halting set by
+Davis--Putnam--Robinson--Matiyasevich, impose
+the same definition on each unknown and combine
+as before. This gives the asserted simultaneous
+many-one reduction.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{bb} M. Bhargava and A. Burungale,
+\href{https://arxiv.org/abs/2611.16130v2}
+{A Diophantine definition of $\Z$ in $\Q$}.
+\bibitem{bbk} M. Bhargava and A. Burungale,
+\href{https://arxiv.org/abs/2612.08971}
+{Hilbert's tenth problem over totally real number fields}.
+\bibitem{pv} H. Pasten and X. Vidaux,
+\href{https://arxiv.org/abs/2611.24748}
+{On Hilbert's tenth problem for number fields}.
+\bibitem{all} Companion paper, \href{all-curves.pdf}
+{One multiquadratic field for every elliptic curve}.
+\bibitem{fields} Companion paper, \href{fields.pdf}
+{One Diophantine definition over infinite fields}.
+\bibitem{un} Companion paper, \href{unrestricted.pdf}
+{Uniform Goldfeld without restrictions on the initial Selmer rank}.
+\bibitem{real} Companion paper, \href{realplaces.pdf}
+{Goldfeld's law for Selmer coranks over varying number fields}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer
+ranks of quadratic twists of elliptic curves}.
+\bibitem{lo} J. Lagarias and A. Odlyzko,
+\emph{Effective versions of the Chebotarev density
+theorem}, Algebraic Number Fields (1977), 409--464.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026.
+\end{thebibliography}
+\end{document}
+

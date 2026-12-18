@@ -1,0 +1,652 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\kt}{\kappa}
+\newcommand{\WT}{\mathcal W}
+\newcommand{\quo}{\mathrm{fin}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\wh}{\widehat}
+\title{One multiquadratic field for every elliptic curve\\
+\large Rank growth, stability and a uniform definition of the integers}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a computable infinite multiquadratic
+extension of the rationals over which every elliptic
+curve over the rationals has infinite rank. For
+each curve the rank over every sufficiently large
+finite subfield in the directed system equals half
+the field degree plus a fixed integer. Over all
+subfields, including the infinite ones, one existential
+formula with integer coefficients defines the rational
+integers in the ring of integers. The root number
+detects exactly which curves can have all their
+rational points preserved over a subfield of finite
+index. The field has an effective Northcott property
+and an arbitrarily sparse tail of ramified primes.
+\end{abstract}
+
+\section{The field and the statements}
+
+For an elliptic curve $E/\Q$ let $W(E)=(-1)^{e_E}$
+be its root number, $e_E\in\{0,1\}$. All extensions
+are taken in a fixed algebraic closure of $\Q$.
+Say that a statement holds eventually on the
+finite subfields of an algebraic extension $T/\Q$
+if some finite $T_0\subset T$ suffices, meaning
+that the statement holds for every finite $K$
+with $T_0\subseteq K\subseteq T$.
+
+\begin{theorem}\label{main}
+There is an infinite multiquadratic extension
+$M/\Q$ with the following simultaneous properties.
+\begin{enumerate}
+\item For every elliptic curve $E/\Q$ there is
+an integer $a_E$ such that eventually on the
+finite subfields of $M$,
+\[
+                \rk E(K)=\tfrac12[K:\Q]+a_E.
+\]
+For all but finitely many quadratic characters
+of $\Gal(M/\Q)$ the corresponding twist of $E$
+over $\Q$ has algebraic and analytic rank equal
+to its root number bit, finite Tate--Shafarevich
+group and the exact Birch--Swinnerton-Dyer formula.
+\item If $W(E)=+1$, there is a subfield $T\subset M$
+of finite index $[M:T]$ with $E(T)=E(\Q)$.
+The same $T$ can be used for any prescribed
+finite list of such curves. If $W(E)=-1$, then
+$E(T)$ has infinite rank for \emph{every}
+infinite subfield $T\subseteq M$.
+\item There is one existential formula, made from
+polynomial equations with coefficients in $\Z$,
+defining $\Z$ inside $\mathcal O_T$ for every
+subfield $T\subseteq M$. For each integer input
+all witnesses can be chosen in $\Z$. In particular
+Hilbert's tenth problem is undecidable in every one
+of these rings, by the same reduction.
+\item The field is computable, and all its
+elements of absolute logarithmic height at most
+a given rational bound can be listed effectively.
+The set $S$ of its ramified rational primes satisfies
+\[
+                       \sum_{p\in S}p^{-\epsilon}<\infty
+                                   \qquad(\epsilon>0).
+\]
+\end{enumerate}
+\end{theorem}
+
+The first assertion has the directed quantifier
+specified above. Subfields of arbitrarily large
+degree can have different behavior if they avoid
+the finite field $T_0$.
+
+\begin{theorem}\label{all}
+For each $E/\Q$ and each infinite $T\subseteq M$
+there are a dyadic rational $\delta_E(T)$ and an
+integer $a_E(T)$ such that eventually on the finite
+subfields of $T$,
+\[
+            \rk E(K)=\delta_E(T)[K:\Q]+a_E(T).
+\]
+The slope is the relative weight of a quadratic
+Boolean polynomial plus a product of three linear
+forms on a finite-dimensional space. Its constant
+term is $e_E$. If $W(E)=-1$ then
+$\delta_E(T)\ge1/8$, improved to $1/4$ if $E$
+has good reduction at two. The field $M$ in
+Theorem~\ref{main} may be chosen to realize
+the lower bound $1/8$ for some $E$ and a
+subfield of finite index.
+\end{theorem}
+
+The arithmetic input is \cite[Theorem 1.2]{univ}
+on local quadratic twist samples, with the
+OpenAI results on ERH, Vojta and low-corank BSD \cite{erh,vojta,bsd}
+used there. For the logical conclusion we use
+the totally real case of the theorem of Mazur,
+Rubin and Shlapentokh \cite{mrs}. We give a
+separate elementary argument for passing from
+the real subfield to all subfields with integer
+witnesses. We use no conjecture concerning twists
+outside our chosen sequence.
+
+\section{Choosing the squareclasses}
+
+Write $C_p=\Q_p^\times/\Q_p^{\times2}$, identified
+with the local quadratic character space. We will
+use that the sign of a twist by a rational
+squareclass $d$ is determined by $\sgn d$ and
+the local classes at $2N_E$, where $N_E$ is
+the conductor. More precisely \cite[Sections 1
+and 3]{elem} gives
+\begin{equation}\label{sign}
+ W(E^d)=W(E)\,\sgn d
+      \prod_{p\mid 2N_E}
+                W_p(E^d)W_p(E)\,\chi_{d,p}(-1),
+\end{equation}
+where $\chi_{d,p}$ is the local character.
+The factor is identically one at a good prime.
+
+\begin{lemma}\label{choose}
+Prescribe the sign and finitely many local
+classes of a signed squarefree $d$. For a
+finite list of curves $A/\Q$ we can choose
+$d$ of arbitrarily large size such that
+each $A^d$ has $2^\infty$-Selmer corank at most
+one. For a positive integer $n$, we can at the
+same time make
+\[
+                     \sum_{p\mid d,\ p>B}p^{-1/n}
+\]
+less than any prescribed $\eta>0$, requiring
+$d$ to be a unit at all $p\le B$ apart from
+prescribed ramification, for $B$ sufficiently
+large. The choices are effective.
+\end{lemma}
+\begin{proof}
+Factor out the product $c$ of primes where
+the prescribed valuation bit is one. On the
+remaining signed variable $b=d/c$ the local
+conditions are unit conditions. Require that
+the other primes through $B$ are units too.
+We may prescribe any further unit classes
+at these primes and at all bad and dyadic
+places for the curves $A^c$ outside the
+original support. Take $B$ larger than all
+primes in this fixed support. These are
+compatible conditions by the Chinese remainder
+theorem. On the signed squarefree sample with
+$|b|\le X$ and these fixed conditions, the
+corank conclusion holds for all the curves
+with probability tending to one by \cite{univ}
+and the finite union bound.
+
+For each $p>B$ the probability that $p\mid b$
+tends to $1/(p+1)$ by the elementary squarefree
+sieve in fixed progressions. Indeed one can
+impose squarefreeness by M\"obius inversion with
+a summable main term and error $O_B(\sqrt X)$.
+The probability is $O_B(1/p)$ uniformly in $p$
+for large $X$ by the positive fixed density
+and the unrestricted count of multiples. Hence
+the limiting expectation of the sum is at most
+\[
+                \sum_{m>B}m^{-1-1/n}\le n B^{-1/n}.
+\]
+Take $B$ large enough that this is less than
+$\eta/4$. Markov's inequality proves the choice.
+
+For effectivity, one can dovetail computations
+of finite $2^j$-Selmer groups over the candidates.
+In detail, for $A'=A^d$ the quotient
+\[
+                 |\Sel_{2^j}(A'/\Q)|/|A'(\Q)[2^j]|
+\]
+is the order of $\Sel_{2^\infty}(A'/\Q)[2^j]$
+by the Kummer sequences. Its base-two logarithm
+has successive differences eventually equal
+to the corank, approaching it from above.
+Thus the required upper bound can be certified
+after finite search whenever it holds.
+
+Recall why the finite computation here is possible.
+Cocycles unramified outside the bad primes and
+two factor, together with the torsion action,
+through Galois groups of explicitly bounded order,
+by mapping to the finite semidirect product of
+the module and its automorphism group. Such fields
+can be listed by the discriminant bound from
+bounded local degrees at these primes and
+effective Hermite finiteness. Enumerate the
+cocycles, identifying classes over composita.
+Outside this support the unramified condition
+is the Kummer condition. At the remaining places
+the Kummer test asks for a local point on the
+corresponding covering, obtained by finite
+Galois descent using translation by the cocycle.
+Equivalently, choose a point $Q$ over the
+finite local splitting field and test
+$\sigma Q-Q=c_\sigma$ for all local Galois
+elements. Such a point exists precisely when
+the cocycle dies in cohomology with coefficients
+in $A'$; a solution over the algebraic closure
+is automatically rational over the splitting
+field of the cocycle and action. These are
+decidable polynomial conditions over real and
+$p$-adic fields, or can be tested by compactness
+and smooth lifting on the torsor. This proves
+the effectiveness assertion without any required
+rate in the density theorem.
+\end{proof}
+
+
+\section{One construction and its height cost}
+
+Keep the curve
+\begin{equation}\label{base}
+               E_0:\quad y^2+y=x^3+x^2-2x .
+\end{equation}
+Its discriminant is $389$, with $c_4=112$
+and $-c_6=856$. It has split multiplicative
+reduction at $389$ since $856\equiv78$ is a
+square there. Indeed the symbols of $2,3,13$
+at $389$ are $-1,-1,1$. Hence $W(E_0)=+1$.
+The point $(0,0)$ has infinite order. In fact
+the reductions at two and three have orders
+five and six, so prime-to-residue-characteristic
+torsion injectivity at these primes leaves only
+possible torsion of order dividing two, and
+$(0,0)$ is different from its negative.
+
+Choose for now an arbitrary fixed finite set
+$P$ of odd primes including $389$. Enumerate
+all elliptic curves over $\Q$ effectively as
+$E_0,E_1,\ldots$, allowing repetitions. Choose
+independent signed squareclasses represented
+by $d_1,d_2,\ldots$ as follows.
+\begin{itemize}
+\item All $d_n$ are local squares at $P$.
+The first three are positive and their classes
+at two are a basis of $C_2$, say $2,-1,5$ in
+that order. Every later $d_n$ is negative
+and a local square at two.
+\item Take $B_n>2^{2^{4n}}$ larger than all
+previous prime factors, the primes of $P$
+and all primes to be used for local conditions
+at stage $n$. At all odd primes through $B_n$
+take $d_n$ to be a local square. There is at least
+one prime factor above $B_n$ and
+\[
+                 \sum_{p\mid d_n,\ p>B_n}p^{-1/n}<2^{-n}.
+\]
+\item For every $0\le i\le n$ and every
+$c$ in the span of $d_1,\ldots,d_{n-1}$,
+the curve $E_i^{c d_n}$ has $2^\infty$-Selmer
+corank at most one.
+\end{itemize}
+For the last requirement apply Lemma~\ref{choose}
+to the finite list of curves $E_i^c$. Include
+all their bad primes when choosing $B_n$ and
+increase $B_n$ as needed in that proof. The
+fresh prime condition is automatic for large
+enough $|d_n|$. Thus these choices are possible
+by finite search. Put
+\[
+       M_n=\Q(\sqrt{d_1},\ldots,\sqrt{d_n}),\qquad
+                       M=\bigcup_n M_n .
+\]
+The new odd primes prove independence. They
+also prove the convergence assertion about
+ramification by comparison with the geometric
+series after $n\ge1/\epsilon$.
+
+Here is the effective height statement.
+If $\alpha\in M_n\setminus M_{n-1}$, each new
+odd prime $p\mid d_n$ ramifies in $\Q(\alpha)$.
+In fact its inertia group in $M_n$ is exactly
+$\Gal(M_n/M_{n-1})$, which acts nontrivially
+on $\alpha$. For $s=[\Q(\alpha):\Q]\le 2^n$
+and absolute logarithmic height $h$, we have
+\[
+   \log B_n<\log p
+       \le\log|\Disc(\Q(\alpha))|
+       \le s\log s+2s(s-1)h(\alpha).
+\]
+To recall the last inequality, the discriminant
+of the primitive minimal polynomial is divisible
+by the field discriminant. Indeed for leading
+coefficients $a_s,\ldots,a_0$ an independent
+integral system consists of $1$ and
+$a_s\alpha^j+\cdots+a_{s-j+1}\alpha$
+for $1\le j<s$. At places where $|\alpha|>1$
+use the equation to rewrite these as integral
+polynomials in $1/\alpha$. Their discriminant
+is the polynomial discriminant by triangularity.
+Apply Hadamard to its Vandermonde determinant
+and use the height formula.
+
+Consequently an effective bound on $n$ follows
+from a height bound. List all primitive polynomials
+of degree up to the resulting degree bound and
+bounded Mahler measure, then test their roots
+for membership in the finite field $M_n$.
+These lists are finite and effective by the
+coefficient bounds in terms of degree and
+Mahler measure. This also decides membership
+of any given algebraic number in $M$.
+
+\section{Rank growth and absence of growth}
+
+Write $V$ for the binary space of characters
+of $\Gal(M/\Q)$ with finite image and open
+kernel, identified with the span of the $d_j$.
+A subfield $T$ corresponds to the subspace
+$V_T$ of characters factoring through it. For
+each $E/\Q$ let $f_E$ on $V$ be the root number
+bit of $E^x$, $x\in V$. Equation~\eqref{sign}
+implies that $f_E$ factors through the finite
+space of sign and local classes at $2N_E$.
+It is quadratic up to one product of three
+linear forms by \cite[Section 4]{elem}:
+each odd local term uses two bits and only the place
+at two can use three bits. The constant is $e_E$.
+
+For $E=E_i$, every character using a last
+generator $d_n$ with $n\ge\max(i,1)$ has
+the asserted low corank by construction.
+Thus \cite{univ} gives the rank, finiteness
+and exact BSD assertions with at most finitely
+many exceptions. In particular
+\[
+                b_E(x)=\rk E^x(\Q)-f_E(x)
+\]
+has finite support in $V$. For every finite
+subfield $K$ the ordinary character decomposition
+of the rational Mordell--Weil group gives
+\begin{equation}\label{count}
+        \rk E(K)=\sum_{x\in V_K} f_E(x)
+                            +\sum_{x\in V_K} b_E(x).
+\end{equation}
+For $K$ sufficiently large in $T$ the second
+sum equals $\sum_{x\in V_T} b_E(x)$ and the
+image of $V_K$ in the local space already
+equals the image of $V_T$. The first sum is
+then $[K:\Q]$ times the relative weight on
+that image. This proves the slope formula.
+For $T=M$, each sufficiently late generator is
+negative and a square at all the finite places
+under consideration, so translation by that
+generator flips the sign everywhere. Hence
+the slope for $M$ is exactly one half.
+
+If $W(E)=-1$, the polynomial on every image
+takes value one at zero. A nonzero binary
+polynomial of degree at most $a$ has relative
+weight at least $2^{-a}$. Indeed choose a
+highest-degree monomial and fix all variables
+outside it arbitrarily. The monomial survives
+on each such slice, giving at least one nonzero
+value. This proves the lower bounds in
+Theorem~\ref{all}, since good reduction at two
+removes the only possible cubic term.
+
+Suppose now that a finite list of curves has
+$W(E)=+1$. Take a common finite-codimensional
+subspace of $V$ killing all their local maps
+and avoiding all nonzero characters in the
+finite exceptional sets. Each nonzero character
+of this subspace therefore gives rank zero
+on every curve. We verify that after a further
+finite-codimensional restriction there are no
+new points at all.
+
+For each $E$ the torsion over $M$ is finite.
+Indeed at a good odd prime $p$, the local
+extension generated by all quadratic extensions
+has degree four. Thus prime-to-$p$ torsion
+injects by reduction into $E(\F_{p^4})$.
+Use two distinct such primes. The field of
+definition of all these torsion points and of
+all halves of $E(\Q)$ is finite. For the latter
+assertion it suffices to take the halves of
+representatives for $E(\Q)/2E(\Q)$. Let $F$ be
+a finite field of definition over $\Q$ common
+to the list. Shrink the subspace to avoid
+the nonzero characters of $F\cap M$ as well.
+The resulting field $T$ has $T\cap F=\Q$
+and $[M:T]<\infty$. For $P\in E(T)$ the
+point $gP-P$ is torsion for every
+$g\in\Gal(T/\Q)$ by rank equality in each
+finite subfield. It is therefore rational,
+and $g^2=1$ implies that it has order dividing
+two. Thus $2P\in E(\Q)$, so $P$ is defined
+over $F$ and hence rational. This proves
+the stability assertion.
+
+\subsection{The sharp slope}
+
+We specify $P$ in the construction to realize
+the last assertion of Theorem~\ref{all}.
+Take first $y^2+xy=x^3+2$ with discriminant
+$-2\cdot5\cdot173$ and $c_4=1$. At two the
+tangent cone $y(y+x)$ shows split multiplicative
+reduction. Retain this curve if its root number
+is negative. Otherwise twist by a positive prime
+$q\equiv1\bmod8$ which is a nonsquare at five
+and a square at $173$, available by Dirichlet's
+theorem. The root number reverses by \eqref{sign}
+since the unramified nontrivial twist at five
+reverses the splitting type. Call the resulting
+curve $E_*$. It has $e_{E_*}=1$ and
+$W_2(E_*)=-1$. Include its odd bad primes in $P$.
+
+Use the subfield $T=M^+$ fixed by complex
+conjugation. Its characters are the positive
+classes in $V$, so their only varying contribution
+to \eqref{sign} for $E_*$ is at two. All eight
+classes occur there by the first three generators.
+At a ramified character the local factor after
+correction is $W_2(E_*)=-1$ by the ramified
+twist calculation of \cite[Section 3]{elem}.
+At the nontrivial unramified one it is also
+$-1$. Thus precisely the trivial dyadic class
+gives sign bit one. This gives slope $1/8$
+already on the subfield of index two.
+
+
+\section{One formula on every ring of integers}
+
+We give the passage through the real subfield
+explicitly. This will keep witnesses over the
+rational integers for every true input. Write
+$\mathcal O_T$ for the integral closure of $\Z$
+in any algebraic extension $T$.
+
+\begin{lemma}\label{cm}
+Let $M$ be any multiquadratic extension of $\Q$
+missing $\sqrt D$ for some fixed positive nonsquare
+integer $D$. For each $T\subseteq M$ let
+$T^+=T\cap\R$. There is a single existential
+system of polynomial equations with integer
+coefficients such that the set it defines in
+$\mathcal O_T$ satisfies
+\[
+                        \Z\subseteq D_T
+                                \subseteq\mathcal O_{T^+}.
+\]
+For every integer input the witnesses can all
+be chosen in $\Z$.
+\end{lemma}
+\begin{proof}
+Use the ring $R=\mathcal O_T[\sqrt D]$, represented
+by pairs over $\mathcal O_T$. Its multiplication
+table is integral, and it is a domain. Admit zero,
+and for nonzero $z\in\mathcal O_T$ require units
+$u,v$ of $R$ satisfying
+\begin{equation}\label{pell}
+      u,v\equiv1\pmod{3R},\quad u\ne1,\quad
+      3z\mid u-1,\quad
+           v-1\equiv z(u-1)\pmod{(u-1)^2R}.
+\end{equation}
+These are existential conditions. In particular
+for a coefficient $x$ the condition $x\ne0$
+has the form
+\[
+                       xw=(2a-1)(3b-1).
+\]
+The right side cannot vanish in algebraic integers.
+Conversely use the Chinese remainder theorem
+in a number field containing $x$, making $2a-1$
+divisible by the prime-power part of $(x)$ away
+from two, and $3b-1$ by the part at two.
+For rational integer $x$ this works in $\Z$.
+Disjunctions of finite systems may be encoded
+by an idempotent choosing the active system in
+the domain.
+
+Every unit of $R$ congruent to one modulo three
+is real. In fact in a finite multiquadratic field
+containing it and its inverse, the quotient by
+its conjugate is a unit of absolute value one
+at every embedding since complex conjugation
+is central. This quotient is congruent to one
+modulo three. If its difference from one were
+nonzero, the absolute norm of the difference
+in degree $d$ would be at least $3^d$ and at
+most $2^d$, a contradiction. Apply this to
+$u$ and $v$. Conjugating the last congruence
+in \eqref{pell} and subtracting gives
+$u-1\mid z-\bar z$. If $z\ne\bar z$, then
+in a common finite multiquadratic field of
+degree $d$
+\[
+     3^d|\Nm z|\le|\Nm(u-1)|
+        \le|\Nm(z-\bar z)|\le 2^d|\Nm z|.
+\]
+This is impossible.
+
+For each nonzero integer $n$ choose a nontrivial
+power $u$ of a Pell unit of infinite order in
+$\Z[\sqrt D]$ congruent to one modulo $3n$.
+Take $v=u^n$. The last congruence is the
+binomial formula modulo $(u-1)^2$ for integer
+powers of a unit, including negative powers.
+All witnesses have integer coordinates, as
+asserted.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+For the field constructed above we can take
+$D=389$, since $389$ splits in every finite
+subfield of $M$. The real subfield $M^+$ is
+totally real by the abelian Galois action.
+For $E_0$ in \eqref{base}, every nontrivial
+character of $M^+$ has positive sign by
+\eqref{sign}, since the only bad prime is
+$389$. Every such character was controlled
+for $E_0$ from the first step of the construction.
+Thus the rank of $E_0$ stays equal to its
+positive rational rank over every finite
+subfield of $M^+$. Consequently
+$E_0(M^+)/E_0(\Q)$ is torsion.
+
+By \cite[Theorem 3.5 and Remark 3.6]{mrs}
+there is an existential system over $\Z$
+defining $\Z$ in $\mathcal O_{M^+}$ for which
+all integer inputs have integer witnesses.
+Use this same system over $\mathcal O_T$
+for $T\subseteq M$, requiring each of its
+variables, including the input, to satisfy
+the additional system of Lemma~\ref{cm}.
+All original equations then hold in
+$\mathcal O_{M^+}$, so the input is an integer.
+Every integer still has integer witnesses,
+uniformly in $T$.
+
+This gives an existential definition by a finite
+system. If one polynomial is desired, choose
+an integer $l$ with $2^l$ at least the number
+of equations and use the norm from the field
+obtained by adjoining a $2^l$-th root of $389$.
+The polynomial $Z^{2^l}-389$ is Eisenstein
+at a prime above $389$ over each finite subfield,
+so it remains irreducible over $M$. Put the
+left sides of the equations, written with right
+side zero, into distinct coordinates of the
+power basis. The norm vanishes only if all
+these coordinates vanish. This has integer
+coefficients. The same construction applied
+after substitution of integer variables into
+a Diophantine problem reduces Hilbert's tenth
+problem over $\Z$ to the corresponding problem
+over every $\mathcal O_T$. The negative solution
+over $\Z$ therefore gives the last logical claim.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{univ} Companion paper, \href{universal.pdf}
+{Uniform Goldfeld for all elliptic curves}.
+\bibitem{elem} Companion paper, \href{elementary.pdf}
+{The rank table of a multiquadratic field}.
+\bibitem{mrs} B. Mazur, K. Rubin and A. Shlapentokh,
+\href{https://arxiv.org/abs/2208.09963}
+{Existential definability and diophantine stability}.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{bsd} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf}
+{Exact Birch--Swinnerton-Dyer formula from low Selmer
+corank}, 7 October 2026.
+\bibitem{vojta} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026.
+\end{thebibliography}
+\end{document}
+

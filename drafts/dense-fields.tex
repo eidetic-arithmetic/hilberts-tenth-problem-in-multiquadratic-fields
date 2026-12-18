@@ -1,0 +1,863 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ZZ}{\widehat{\Z}}
+\newcommand{\Ad}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSO}{\operatorname{PSO}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\loc}{\operatorname{loc}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Lag}{\operatorname{Lag}}
+\newcommand{\sha}{\mathrm{Sha}}
+\newcommand{\urc}{\mathrm{ur}}
+\newcommand{\locp}{\operatorname{loc}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Ftwo}{\F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\imc}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\kt}{\kappa}
+\newcommand{\WT}{\mathcal W}
+\newcommand{\quo}{\mathrm{fin}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\wh}{\widehat}
+
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\hh}{h_2}
+
+\newcommand{\GG}{G_{\Q}}
+\newcommand{\card}{\#}
+\newcommand{\Co}{\mathcal C}
+\newcommand{\ord}{\operatorname{ord}}
+
+\newcommand{\ad}{\mathcal U}
+\newcommand{\ppp}{\mathcal P}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\OK}{\mathcal O}
+\title{Diophantine fields with dense ramification\\
+\large Independent local signs and simultaneous Selmer stability}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given any computable real number strictly between
+zero and one, we construct an infinite multiquadratic
+extension of the rationals with that natural density
+of ramified primes. Over every finite extension and
+all its unital subrings the rational integers are
+Diophantine, with integer witnesses. Every unramified
+prime has residue degree two and every ramified prime
+has the full local elementary quadratic extension.
+On any finite set of unramified primes the successive
+quadratic generators have independent uniform
+Frobenius signs, even in blocks of any fixed length.
+We use quadratic extensions in which most prime
+divisors of the discriminant are chosen before
+imposing the Selmer conditions. A finite auxiliary
+product selected afterwards enforces all the rank
+conditions while leaving the densities unchanged.
+\end{abstract}
+
+\section{Statement}
+
+Use natural density relative to the rational primes.
+For a field $F$, let $\mathcal D(F)$ mean that an
+integer polynomial defines $\Z$ in $F$ by existential
+quantification, with integer witnesses available for
+every integer input \cite{fin}. The same polynomial
+then works in every unital subring. All fields are
+inside $\overline{\Q}$.
+
+\begin{theorem}\label{main}
+Fix a computable real $0<\delta<1$ and an integer
+$h\ge1$. There is a computable totally real field
+\[
+         M=\Q(\sqrt{D_1},\sqrt{D_2},\ldots)
+\]
+with positive squarefree pairwise coprime $D_n>1$,
+all one modulo four, having the following properties.
+\begin{enumerate}
+\item The ramified primes $\ppp$ have natural
+density $\delta$. The extension at every prime
+outside $\ppp$ is unramified quadratic. At every
+$p\in\ppp$ it is the full elementary quadratic
+extension of $\Q_p$, of degree four.
+\item For every finite set of rational primes $T$
+with $|T\cap\ppp|\le h$ the sequence of sign vectors
+\[
+                \left(\left(\frac{D_n}{p}\right)\right)_{p\in T}
+\]
+has uniform frequencies on $\{\pm1\}^T$, using
+Kronecker symbols and discarding the finitely
+many ramified terms. Every prescribed block of
+length $b$ has frequency $2^{-b|T|}$.
+\item For every number field $K$ one has
+$\mathcal D(KM)$. In particular the same conclusion
+holds over every finite extension of every subfield
+of $M$. The field $M$ has effective Northcott
+finiteness. There are increasing Galois number
+fields $K_i$ with union $\overline{\Q}$ and curves
+$E_i/K_i$ of positive rank with
+$E_i(K_iM)=E_i(K_i)$.
+\item The set $\ppp$ has a density in every
+Chebotarev class of every finite Galois extension
+of $\Q$, and the complement has positive density
+in each class. For any prescribed finite collection
+of such extensions we can require that the relative
+density of $\ppp$ in each of their classes be
+exactly $\delta$. The same exact relative density
+holds in every finite Galois extension with perfect
+Galois group.
+\end{enumerate}
+\end{theorem}
+
+Here the local extension means the union of the
+finite layer completions at a place over $p$.
+For the reductions of Hilbert's tenth problem
+and the degree-four assertion in the presence
+of a real embedding, the arguments of
+\cite[Section 7]{fin} apply verbatim. The finite
+restrictions in part 4 do not have to be specified
+to construct a field satisfying parts 1--3 and
+the other clauses of part 4.
+
+We use the finite-segment prime selection theorem
+of \cite[Proposition 4.1]{fin}, based on higher
+Selmer pairings and OpenAI's ERH \cite{erh}.
+The contact and definition arguments there use
+OpenAI's effective Vojta theorem \cite{voj} and
+the results of Bhargava and Burungale \cite{bb,bbk}.
+We specify the modifications needed for dense
+ramification, including the parity calculation.
+Write $\hh(A/K)$ for the $2^\infty$-Selmer corank.
+
+\section{A sparse set of excluded residue classes}\label{masks}
+
+We will work with increasing finite Galois
+extensions $K_i/\Q$, $d_i=[K_i:\Q]$. At stage
+$i$, after $K_i$ has been fixed, take a new
+arbitrarily large rational prime $\ell_i\equiv3
+\bmod4$ unramified in $K_i$. Require $K_1$ to
+contain all extensions prescribed in part 4.
+Call a prime $p$ admissible at $i$ if
+\begin{equation}\label{mask}
+           p\ne\ell_i,\qquad
+          p^{2a}\not\equiv1\bmod\ell_i
+                         \quad (1\le a\le d_i).
+\end{equation}
+At most $B_i=d_i(d_i+1)$ nonzero residues are
+excluded. We can arrange, for every $X\ge2$,
+\begin{equation}\label{budget}
+  \#\{p\le X:p\text{ fails at }i\}\le
+                  \epsilon_i\,\pi(X),\qquad
+          \sum_i\epsilon_i<1-\delta ,
+\end{equation}
+where the $\epsilon_i>0$ are computable rationals
+with effectively summable tail. We require also
+that admissible residues occur with either
+Legendre sign at $\ell_i$.
+
+Indeed below $\ell_i^{1/(2d_i)}$ there are no
+failures. Up to $\ell_i^2$ there are at most
+$1+B_i(X/\ell_i+1)$ failures. In the intervening
+range the proportion is therefore
+\[
+      \ll (B_i+1)(\log\ell_i)
+                       \big(\ell_i^{-1}+\ell_i^{-1/(2d_i)}\big).
+\]
+Above $\ell_i^2$ the Brun--Titchmarsh inequality
+\cite{bt} gives proportion $O((B_i+1)/\ell_i)$.
+These estimates use just the effective elementary
+bound $\pi(X)\gg X/\log X$ for large $X$.
+The required inequalities thus hold effectively
+for sufficiently large $\ell_i$, including
+$(\ell_i-1)/2>B_i$.
+
+Let $\ad$ consist of the primes satisfying all the
+conditions \eqref{mask}. It has computable density
+\[
+             u=\prod_i\left(1-\frac{b_i}{\ell_i-1}\right)
+                      >\delta ,
+\]
+where $b_i$ is the actual number of excluded
+nonzero residues at $i$. Indeed for each finite
+list use the prime number theorem in progressions,
+then \eqref{budget} for the tail. The same argument
+using Chebotarev for the finite list gives a
+density of $\ad$ inside every Chebotarev class.
+That relative density is $u$ for an extension
+disjoint from the compositum of the cyclotomic
+fields $\Q(\zeta_{\ell_i})$. This includes $K_1$
+by total ramification, since an intersection
+would be unramified at each $\ell_i$ and the
+inertia groups generate every finite cyclotomic
+product in question. It includes every extension
+with perfect Galois group by abelianity.
+
+At each stage $i$ there are arbitrarily large
+primes $p$ admissible through $i$ and of
+\emph{odd residue degree} in $K_i$. In the
+product of the cyclotomic groups through $i$,
+choose at each $\ell_j$ a generator of the
+square subgroup, of odd order $(\ell_j-1)/2$.
+Take $\ell_j$ sufficiently large that this order
+exceeds $2d_j$. Lift this tuple to an element of
+the Galois group of the compositum with $K_i$.
+Raise it to a sufficiently high power of two
+to get odd order. All the chosen orders survive.
+Chebotarev supplies the required primes.
+This allows the use of odd residue degrees
+even when $K_i$ contains all the preceding
+cyclotomic fields.
+
+\section{Local control of parity}
+
+For an elliptic curve $A/K$ with two-torsion
+image $S_3$ and a quadratic twist $\chi$, the
+parity ratio $(-1)^{\hh(A^\chi/K)-\hh(A/K)}$
+is the product of the local signs
+$\omega_{A,v}(\chi_v)$ of \cite[Section 7]{kmr}.
+This follows from Proposition 7.2 there and the
+parity of two-Selmer dimension modulo rational
+two-torsion, by alternation of Cassels--Tate.
+We record the cases we use.
+\begin{enumerate}
+\item At odd good places every sign is one.
+At a good dyadic place an unramified twist
+has sign one too. Indeed an unramified norm
+on good-reduction points is surjective by the
+finite-field norm, using Lang's theorem, and
+successive lifting by the residue trace in the
+formal group. Use \cite[Lemma 5.5]{kmr} and
+the even discriminant valuation.
+\item At residue characteristic at least five,
+if $j(A)$ is integral an unramified twist
+has sign one. This follows from the proof of
+\cite[Proposition 7.9]{kmr}. At good and
+$I_0^*$ places all signs are one. In types
+II, IV and their duals the discriminant valuation
+is even and the norm index trivial. In types
+III and $\mathrm{III}^*$ the unramified
+nonsquare has norm index two, canceling the
+odd discriminant valuation.
+\item At a multiplicative place the unramified
+nonsquare has sign minus one. At a place of
+type $I_\nu^*$ with $\nu>0$ it has sign one.
+Indeed for potentially multiplicative reduction
+that is not split multiplicative the only
+negative sign occurs at the unique twist
+yielding split multiplicative reduction,
+by \cite[Lemma 7.8 and Proposition 7.9]{kmr}.
+For split multiplicative reduction every
+nontrivial twist has negative sign.
+\end{enumerate}
+Trivial twists always have sign one.
+
+\subsection{Choosing the curves}\label{choose}
+
+For each $i$, choose a prime $q_i$ split completely
+in $K_i$, one modulo $\ell_i$, and designate
+one place of $K_i$ over it. Choose also two
+disjoint sets $A_i,B_i'$ of rational primes, each
+of size $h+1$. All these primes are greater than
+seven, fresh, unramified in $K_i$, and avoid all
+earlier supports. The primes of $A_i,B_i'$ are
+admissible through $i$ and have odd residue degree
+in $K_i$, as in Section~\ref{masks}. Designate
+one place above each. At the designated places
+we prescribe the following reduction types:
+\[
+  \begin{array}{c|ccc}
+        &q_i&A_i&B_i'\\ \hline
+  \text{type of }E_i&I_1^*&I_1&I_1^*
+  \end{array}
+\]
+The curve will be good at the other places
+over these primes, good over two and three,
+and have integral $j$ at every finite place
+outside the designated ones.
+
+\begin{lemma}\label{curve}
+An elliptic curve $E_i/K_i$ with these properties
+can be chosen effectively with positive rank and
+even $\hh(E_i/K_i)$, and with the independent
+conjugate two-torsion fields and inertia at
+$q_i$ of \cite[Lemma 2.1]{fin}.
+\end{lemma}
+\begin{proof}
+First prescribe split multiplicative type $I_1$
+in place of every $I_1$ in the table. At the
+$I_1^*$ places start from a ramified quadratic
+twist of split multiplicative type $I_1$.
+At one additional prime away from the prescribed
+places and of residue characteristic greater
+than three prescribe good reduction with
+irreducible two-division cubic. The local models
+exist by elementary reduction. For instance,
+at a split multiplicative place choose a short
+model whose cubic reduces to
+$(x-u)^2(x+2u)$ with $3u$ a square unit and
+whose discriminant has valuation one.
+
+To globalize, choose a common $j$ close to the
+prescribed local $j$-values, taking the local
+values different from $0,1728$. It is integral
+outside the designated places and has valuation
+$-1$ there. The required approximation is the
+Chinese remainder theorem on the fractional ideal
+allowing those simple poles. Starting with a
+curve of this $j$ over $K_i$, pick local quadratic
+twists giving the required models and combine
+their square classes by weak approximation.
+Indeed on the locus $j\ne0,1728$ there is a
+continuous local family of Weierstrass equations
+in $j$ through each chosen model. One can use
+a rational section of the $j$-line, a fixed
+twist and a fixed change of variables at the
+prescribed value. Close enough approximation
+retains good reduction, including over two and
+three by working in the original good model,
+and retains the stated multiplicative and
+twisted types. Denote the resulting curve
+in short form by $y^2=f(x)$.
+
+As in \cite[Lemma 2.1]{fin}, twist by $c=f(t)$.
+Prescribe the trivial local class at all
+infinite, dyadic and bad places and the other
+places just prescribed, except at one designated
+place over a member of $A_i$, where either
+unramified class is possible. At this split
+multiplicative place the nonsquare unit is
+attained by taking $t+2u$ nonsquare and $t-u$
+a unit in the local short model. Square classes
+of the cubic values are unchanged under passage
+between short models, by the square scaling.
+The trivial class is attained locally by large
+squares for $t$. Thus weak approximation gives
+infinitely many choices in either pattern.
+The two patterns give opposite corank parities
+by the preceding local signs. Use the even
+one. The point $(t,1)$ on $c y^2=f(x)$ is
+nontorsion except for finitely many $t$ by the
+bounded degree of the corresponding torsion
+points on the original curve. The finite
+Selmer and torsion tests give effective search.
+
+The irreducible cubic gives transitive residual
+action. Inertia at the designated place above
+$q_i$ gives a transposition, unchanged by the
+twist from $I_1$ to $I_1^*$. At all other
+places above it the action is unramified.
+As $q_i$ splits completely, in the product of
+the conjugate actions that inertia acts in
+exactly one factor. Its conjugates normally
+generate the product of all the $S_3$ factors,
+as required.
+\end{proof}
+
+
+\section{Constructing the generators}\label{construction}
+
+\subsection{The order of choices}
+
+Write $M_n=\Q(\sqrt{D_1},\ldots,\sqrt{D_n})$,
+$M_0=\Q$, and $P_i$ for the Galois closure of
+the residual field over $K_i$ under rational
+conjugation. Fix an effectively given increasing
+sequence $F_n$ of finite Galois extensions
+exhausting $\overline{\Q}$, with $F_1$ containing
+the extensions prescribed in part 4. Put
+\[
+               K_n=F_n P_{n-1} M_{n-1},
+                    \qquad P_0=\Q .
+\]
+At step $n$ choose $\ell_n,q_n,A_n,B_n',E_n$
+as in the preceding sections. The new rational
+primes are all larger than a cutoff $X_{n-1}$
+specified below and avoid earlier choices.
+The sets $A_n,B_n'$ will be made ramified
+already in $D_n$, while $q_n$ will be unramified.
+Choose the two primes $r_n,s_n$ needed for the
+denominator and norm construction of
+\cite[Section 7]{fin}, unramified in $K_n$,
+both one modulo eight and $\ell_n$, with
+$s_n\equiv1\bmod r_n$, avoiding all previous
+support. They will automatically be unramified
+in $M$ too.
+
+Choose two good places of $E_n$ of distinct
+odd residue characteristics. For their
+quadratic residue field extensions $k_1',k_2'$,
+put
+\[
+                   m_n=\#E_n(k_1')\#E_n(k_2').
+\]
+Choose a finite set $\Sigma_n$ of places
+of $K_n$ containing the infinite, dyadic,
+$q_n$-adic and bad places, both good places
+and all places over $2m_n$, and making the
+localized class group odd. As each later $q_j$
+is chosen outside the support of these data,
+the cochain disjointness required in
+\cite[Section 4]{fin} holds.
+
+Choose an increasing cutoff $X_n$ after all
+the preceding choices at step $n$, before
+choosing $D_n$. It covers the finite rational
+support of the data so far, including
+$D_1,\ldots,D_{n-1}$, the ramification of
+$P_n$ and that of $F_{n+1}$. Require $X_n\ge n$
+and
+\[
+                    \pi(X_n)\ge 2^{n+1}
+                         \sum_{j\le n+1} d_j^{\,*},
+\]
+where $d_j^{\,*}$ is any available upper bound
+on $d_j$. For $j=n+1$ one can use
+$[F_{n+1}:\Q][P_n:\Q]\,2^n$, independent
+of $D_n$. Take $X_0$ large enough for the
+analogous initial conditions including all
+ramification in $F_1$ and the primes two and
+three. Thus every prime above $X_{n-1}$ not
+dividing an earlier $D_j$ is unramified in
+$K_n$. In particular this holds for all
+the new factors we will select.
+
+\subsection{The prescribed factors}
+
+In the interval $(X_{n-1},X_n]$ consider all
+rational primes admissible through $n$ that
+do not already divide a previous $D_j$. No
+exclusion for primes of bad reduction of the
+\emph{new} curve is made. Partition these
+primes by their Frobenius conjugacy class
+in $K_n$. Set
+\[
+       u_n=\prod_{i\le n}(1-b_i/(\ell_i-1)).
+\]
+Choose a rational $\lambda_n\in[0,1]$ within
+$2^{-n}$ of $\delta/u_n$. Thus
+$\lambda_n\to\lambda=\delta/u<1$, without
+requiring the future choices to determine
+$\lambda_n$.
+
+In each class retain, in increasing order, the
+$j$-th prime whenever
+$\lfloor j\lambda_n\rfloor>
+\lfloor (j-1)\lambda_n\rfloor$. Also retain all
+members of $A_n,B_n'$ irrespective of rounding.
+Let $C_n$ be the product of the retained primes.
+Notice that these factors may include many
+places in $\Sigma_n$. In particular they can
+ramify in the newly considered two-torsion
+field. Every curve from an earlier stage has
+good reduction there and every previous
+$D_j$ is a unit there.
+
+\subsection{The signs}
+
+For each stage $n$ we will prescribe the
+unramified local square classes of $D_n$ at
+the primes up to $X_{n-1}$, choosing one of
+$1,5\bmod8$ at two. Use additive bits for
+the signs, with zero denoting the square class.
+Impose the following restrictions:
+\begin{equation}\label{bits}
+       \sum_{p\in A_i}\text{bit}_p=0,\qquad
+       \sum_{p\in B_i'}\text{bit}_p=0
+                       \quad(i<n)
+\end{equation}
+in $\F_2$. All the sets in \eqref{bits} are
+disjoint. We show later how to arrange the
+frequencies in Theorem~\ref{main} with these
+restrictions.
+
+Adjoin a rational prime $r>X_n$ as a correcting
+factor, putting $H=C_n r$. Require the specified
+classes at primes up to $X_{n-1}$. At the
+members of $B_n'$ the factor $C_n$ already
+ramifies. Fix the unit part of $H$ modulo
+squares there, except at one chosen member
+$p_0$ where we allow either unit part. At other
+primes up to $X_n$ we can hold the Legendre
+sign of $r$ fixed. In all cases require $r$
+admissible through $n$. These conditions are
+consistent since both Legendre classes have
+admissible residues at every $\ell_i$ for
+$i\le n$, while $p_0$ is distinct from all
+the $\ell_i$. The Chinese remainder theorem
+and Dirichlet's theorem allow arbitrarily
+large choices in both patterns.
+
+\begin{lemma}\label{parity}
+Assume inductively that every twist of $E_i$
+by a product of a subset of $D_i,\ldots,D_{n-1}$
+has even corank over $K_i$, $1\le i\le n$.
+One of the two patterns for $r$ gives even corank
+over $K_i$ for every such curve twisted further
+by $H$.
+\end{lemma}
+\begin{proof}
+First take $i<n$, and write $\eta$ for one of
+the indicated products. We compare $E_i^\eta$
+with its twist by $H$. The primes of $H$ are
+fresh, odd and good, so the local signs there
+are one. At two and three the curves have
+good reduction and the twist is unramified,
+since no $D_j$ ramifies there and unramified
+twisting preserves good reduction. The
+infinite places are unchanged. Every other
+place of integral $j$-invariant contributes
+one by the unramified case of Section 3.
+The distinguished place above $q_i$ is of
+type $I_1^*$, as all products avoid $q_i$.
+Indeed $q_i\equiv1\bmod\ell_i$ and the factors
+from step $i$ onwards are admissible at $i$.
+So it contributes one as well.
+
+It remains to consider the designated places
+above $A_i,B_i'$. If $\eta$ omits $D_i$,
+exactly the first set has multiplicative
+reduction. If it includes $D_i$, the roles
+are reversed: at odd residue characteristic
+greater than three a ramified quadratic twist
+interchanges $I_1$ and $I_1^*$, and all later
+twists there are unramified. At each designated
+place the rational bit of $H$ is unchanged
+over $K_i$ by odd residue degree. Thus the
+multiplicative places give total sign one
+by \eqref{bits}, the other designated places
+individually giving one. This proves the claim
+for the earlier curves for either pattern.
+
+For the new curve $E_n$ compare the two twists
+by $C_n r$ and $C_n r'$ from the two patterns.
+The ratio character is unramified outside
+$r,r'$, and trivial at all primes up to $X_n$
+except $p_0$. At $r,r'$ the contribution is
+one, since the reductions before the change
+are good or of type $I_0^*$. Elsewhere beyond
+$X_n$ the original curve is good. At $p_0$
+the ratio is unramified nonsquare. The designated
+place now has multiplicative reduction after
+twisting by the ramified $C_n r$. Its residue
+degree is odd, hence the sign is minus one.
+All other places there have integral $j$ and
+give one. Thus the two pattern choices give
+opposite parities. This proves the lemma.
+\end{proof}
+
+\subsection{The additional factors}
+
+Use the pattern of Lemma~\ref{parity}, testing
+parity by the finite two-Selmer group. To the
+finite lists
+\[
+         E_i^{\eta H}\quad
+       \left(i\le n,\ \eta\text{ a product from }
+                                  D_i,\ldots,D_{n-1}\right)
+\]
+apply \cite[Proposition 4.1]{fin}. Its hypotheses
+use the residual independence at $q_i$ in
+Lemma~\ref{curve} and the same $\Sigma_i$.
+All twisting classes are unramified at every
+later $q_l$ since $q_l$ avoids earlier support
+and subsequent factors are admissible at $l$.
+
+Include in the fixed rational support for the
+proposition all primes up to $X_n$, $r$, and
+all required primes of the base, twist and
+local data. Require the new primes to be local
+squares there, one modulo eight and admissible
+through $n$. These abelian conditions are
+consistent by the same residue argument.
+They force all required rational quadratic
+characters to be trivial by reciprocity.
+The proposition gives, for a sufficiently
+large fixed number $k$ and at arbitrarily large
+scale $Y$, a product $U$ of $k$ primes in
+disjoint dyadic intervals starting at
+$Y,2Y,\ldots,2^{k-1}Y$. Then
+\[
+                         D_n=H U
+\]
+preserves the specified classes and gives
+corank at most one to every newly formed twist.
+Its parity is even by the proposition and
+Lemma~\ref{parity}, hence the corank is zero.
+Choose $Y>r$ with $k/Y<2^{-n}$.
+We also impose the height and discriminant
+growth specified in Section~\ref{height}.
+All choices can be found by dovetailing
+candidate products and the finite Selmer
+certificates of \cite[Section 5]{fin}.
+In particular the construction requires no
+uniform threshold as the fields accumulate.
+
+Both the correcting primes and the additional
+products can be taken with total reciprocal
+prime sum finite over all stages, by also
+using $r>2^n$. They therefore give a set of
+natural prime density zero here. More explicitly,
+within a given stage the $k$ extra primes are
+in distinct dyadic intervals, so there are
+at most $1+\log_2 X$ of them up to any $X$.
+The stage number of any contribution up to
+$X$ is $O(\log X)$ by the cutoff conditions.
+Thus the total number up to $X$ is
+$O((1+\log X)^2)$.
+
+
+\section{Densities and local signs}
+
+First consider a fixed Chebotarev class in any
+finite Galois extension $L/\Q$. For all sufficiently
+large $n$ one has $L\subset K_n$. Thus the class
+condition is a union of classes used in the
+rounding step, apart from finitely many primes.
+The total rounding error up to any point in
+the $n$-th interval is at most $d_n$ there,
+plus $2(h+1)$ for the forced choices. By the
+cutoff condition, the cumulative error through
+any part of this interval is $o(\pi(X))$ as
+$X\to\infty$ with $X_{n-1}<X\le X_n$. The
+replacement of the varying $\lambda_n$ by
+$\lambda$ has the same negligible cost by
+convergence. All factors added after the
+rounding, including those omitted at a later
+rounding because they had already been chosen,
+cost $o(\pi(X))$ by the explicit count above.
+
+The primes admitted at their own stage differ
+from $\ad$ by a set of density zero. In fact
+outside any initial finite set of stages,
+any extra primes fail a later mask. Their
+upper density is bounded by the corresponding
+tail in \eqref{budget}. Consequently the density
+of $\ppp$ in the given class is $\lambda$ times
+the density of $\ad$ in the class. This gives
+overall density $\delta$, proves part 4, and
+in particular gives positive relative density
+of the complement in every class since
+$\lambda<1$.
+
+We give a computable choice of the signs, using
+an infinite binary array with rows numbered
+by stages and columns by rational primes.
+Require that the rows on any finite set of
+columns have uniform frequencies for all
+blocks of consecutive rows. For a construction,
+at level $v$ list all $v$ by $v$ binary matrices
+and concatenate them vertically on the first
+$v$ columns, filling other entries by zero.
+This word of $L_v=v2^{v^2}$ rows has, for each
+fixed block length $b$ and fixed set of columns
+among the first $v$, the required frequencies
+up to errors $O(b/v)$, by ignoring block starts
+crossing a matrix boundary. Repeat it enough
+times that the level contains at least
+$v L_{v+1}$ rows before increasing $v$ by one.
+The discarded incomplete word in any prefix
+costs a vanishing fraction by this choice at
+the preceding level, proving the requirement.
+
+At stage $n$, take the indicated bits of the
+$n$-th row for all primes up to $X_{n-1}$.
+Within each of $A_i,B_i'$ for $i<n$, replace the
+bit at the largest prime by the sum of the
+other bits of that group, ensuring \eqref{bits}.
+For each fixed $T$ in part 2, after sufficiently
+many stages all its bits are thus given by a
+fixed linear projection on finitely many
+columns. Every group is made of $h+1$ ramified
+primes, so $T$ omits at least one member of
+each. Projection of the even-sum subspace to
+any proper subset is surjective. Since the
+groups are disjoint, the projection giving the
+bits on $T$ is surjective, hence gives all the
+required frequencies, including blocks.
+In fact the argument applies to any finite set
+containing no entire group.
+
+In particular each prime occurs as a nonsquare
+unit infinitely often in the generators.
+An unramified prime therefore has the full
+unramified quadratic field in the local
+compositum. There is no larger unramified
+elementary quadratic extension of a local field.
+At every ramified prime, necessarily odd, exactly
+one generator ramifies. Together with a nonsquare
+unit this generates all quadratic extensions
+locally. This proves the local assertions.
+
+\section{Heights and existential definitions}\label{height}
+
+We finish by checking the hypotheses of the
+transfer in \cite[Sections 5--7]{fin}. Character
+decomposition over $K_i$ applies to all products
+from $D_i$ onwards by disjoint fresh ramification.
+Earlier products are already absorbed into $K_i$.
+As every new nonempty twist has corank zero,
+the rank of $E_i$ over $K_iM$ equals the original
+positive rank over $K_i$.
+
+All torsion there is killed by $m_i$ by
+prime-to-residue-characteristic injectivity
+at the two chosen good places. Indeed the
+residue extensions have degree dividing two
+even if those places ramify. The field
+$K_i(E_i[m_i])$ meets $K_iM$ just in $K_i$:
+each nontrivial finite quadratic product uses
+an extra prime from $U$ at one of its stages,
+outside $\Sigma_i$, where that torsion field
+is unramified. Hence all torsion in $E_i(K_iM)$
+is defined over $K_i$. For $P\in E_i(K_iM)$,
+every Galois difference $gP-P$ is torsion by
+rank equality, so is fixed by $g$. Since
+$g^2=1$ this difference is killed by two.
+The base two-torsion is zero, proving exact
+equality of the groups. This holds also for
+every conjugate curve since $K_iM/\Q$ is
+Galois.
+
+For $i\le n$ take $G_i(t)=7\Phi_{\ell_i}(8t)$
+and write $a_i=\ell_i-1$. The polynomial has
+no root in $K_iM$: the cyclotomic extension
+over $K_i$ is cyclic of degree $\ell_i-1>2$
+by total ramification at $\ell_i$. For
+$t\in K_iM$, $H=K_i(t)$, let $N'_H(t)$ count
+the primes of $H$ away from $14\ell_i$ with
+positive odd valuation of $G_i(t)$, with weights
+$\log\Nm\pp/[H:\Q]$. Use logarithmic absolute
+height $h_{\rm abs}$ and
+$d_{\rm abs}(H)=\log|\Disc H|/[H:\Q]$.
+As in \cite[Section 5.1]{fin}, for effective
+$C_{i,n}>0$ and $[H:K_i]\le 2^{n-i+1}$ one has
+\[
+      N'_H(t)\ge(a_i-6)h_{\rm abs}(t)
+                                  -2d_{\rm abs}(H)-C_{i,n}.
+\]
+This is the effective truncated inequality
+\cite[Theorem A]{voj} with tolerance one on
+the projective line and the reduced divisor
+of $G_i$, doubling the count and subtracting
+the height bound for $G_i(t)$.
+
+In the last choice at step $n$, impose
+\[
+     \log D_n\ge\sum_{j<n}\log D_j+
+           100\left(n+1+\max_{i\le n}
+                             (C_{i,n}+d_{\rm abs}(K_i))\right).
+\]
+For $t\notin K_i$, take $n$ least with
+$t\in K_iM_n$. Every prime of $D_n$ is
+unramified in $K_i$ and in all earlier layers
+over it. The last involution moves $t$ and
+generates inertia at every place above these
+primes. The product formula for the determinant
+of the two homogeneous points gives
+\[
+             \tfrac12\log D_n\le2h_{\rm abs}(t)+\log 2 .
+\]
+Tame ramification gives
+$d_{\rm abs}(H)\le d_{\rm abs}(K_i)+
+\tfrac12\sum_{j=i}^n\log D_j\le\log D_n$.
+Hence $N'_H(t)>2h_{\rm abs}(t)+\log2$
+as we take every $\ell_i>31$.
+For each $p\mid D_j$ with $j\ge i$ the residue
+degree in $H$ divides twice a degree at most
+$d_i$. By \eqref{mask} its residue field has
+no primitive $\ell_i$-th root of unity. Thus
+every contributing prime lies above a place of
+$K_i$ unramified throughout $K_iM/K_i$.
+This is the contact conclusion needed in
+\cite[Lemma 5.1]{fin}. Effective Northcott
+finiteness follows from the same last-involution
+bound over $\Q$.
+
+Finally, $r_i,s_i$ remain unramified over
+$\Q$ in $K_iM$, since they were chosen unramified
+in $K_i$ and fail the $i$-th mask. Consequently
+all hypotheses for the independent trace ratios,
+the two odd-valuation tests, the two coordinate
+expansions and the integer denominator test of
+\cite[Sections 6--7]{fin} hold. Those arguments
+give $\mathcal D(K_iM)$, hence part 3 by
+exhaustion. This proves Theorem~\ref{main}.
+\qed
+
+\begin{thebibliography}{99}
+\bibitem{fin} Companion paper,
+\href{finite-extensions.pdf}{One infinite field and all its finite extensions}.
+\bibitem{bt} H. Montgomery and R. Vaughan,
+\emph{The large sieve}, Mathematika 20 (1973), 119--134.
+
+\bibitem{bb} M. Bhargava and A. Burungale,
+\href{https://arxiv.org/abs/2611.16130v2}
+{A Diophantine definition of $\Z$ in $\Q$}.
+\bibitem{bbk} M. Bhargava and A. Burungale,
+\href{https://arxiv.org/abs/2612.08971}
+{Hilbert's tenth problem over totally real number fields}.
+\bibitem{kmr} Z. Klagsbrun, B. Mazur and K. Rubin,
+\href{https://arxiv.org/abs/1111.2321}{Disparity in Selmer
+ranks of quadratic twists of elliptic curves}.
+\bibitem{erh} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}
+{The extended Riemann hypothesis for Dedekind zeta functions},
+11 December 2026.
+\bibitem{voj} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026.
+\end{thebibliography}
+\end{document}
+
